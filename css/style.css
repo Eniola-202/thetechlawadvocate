@@ -471,6 +471,12 @@ li {
   width: 100%;
 }
 
+.centerd{
+  justify-content: center;
+  /* align-items: center; */
+  display: flex;
+}
+
 .small-container {
   position: static;
   max-width: var(--small-container-width);
