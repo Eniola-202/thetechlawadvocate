@@ -8,21 +8,21 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <style>
-      @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap");
       :root {
-        --bg: #f4efec;
+        --bg: #f8f6f1;
         --sf: #fff;
-        --ink: #011425;
+        --ink: #000;
         --mut: #54595f;
-        --ln: #e3ddda;
+        --ln: #e6e1d9;
         --ac: #3e6cb4;
         --acf: #fff;
-        --navy: #011425;
-        --c1: #2e9e5b;
-        --c2: #c9a227;
-        --c3: #e07b1a;
-        --c4: #d1442f;
-        --c5: #8a1c2b;
+        --deep: #011425;
+        --warm: #af997c;
+        --c1: #3e6cb4;
+        --c2: #315c9b;
+        --c3: #254777;
+        --c4: #173052;
+        --c5: #011425;
         box-sizing: border-box;
         padding-top: env(safe-area-inset-top, 0px);
         padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -38,20 +38,21 @@
         background: var(--bg);
         color: var(--ink);
         font:
-          16px/1.65 "Poppins",
-          Arial,
+          16px/1.65 system-ui,
+          -apple-system,
+          "Segoe UI",
           sans-serif;
       }
       h1,
       h2,
       h3 {
-        font-family: "Playfair Display", Georgia, serif;
+        font-family: Georgia, "Times New Roman", serif;
         margin: 0 0 0.4em;
       }
       main {
-        max-width: 1120px;
+        max-width: 1040px;
         margin: 0 auto;
-        padding: 36px 20px 56px;
+        padding: 28px 20px 48px;
       }
       header.br {
         border-bottom: 3px solid var(--ac);
@@ -64,42 +65,19 @@
         gap: 22px;
         padding: 28px 0;
         margin-bottom: 32px;
-        border-image: linear-gradient(90deg, #011425, #3e6cb4, #011425) 1;
+        border-image: linear-gradient(90deg, var(--ac), var(--deep)) 1;
       }
       header.br svg {
         flex: none;
         width: 84px;
         height: 84px;
       }
-      header.br svg #lg1 stop:first-child {
-        stop-color: #3e6cb4 !important;
-      }
-      header.br svg #lg1 stop:last-child {
-        stop-color: #011425 !important;
-      }
-      header.br svg #lg2 stop:first-child {
-        stop-color: #011425 !important;
-      }
-      header.br svg #lg2 stop:nth-child(2) {
-        stop-color: #3e6cb4 !important;
-      }
-      header.br svg #lg2 stop:last-child {
-        stop-color: #011425 !important;
-      }
-      header.br svg circle:not([r="30"]) {
-        fill: #3e6cb4 !important;
-      }
-      header.br svg g[stroke] {
-        stroke: #8eaddb !important;
-      }
       header.br b {
         display: block;
         font:
-          700 30px/1.1 "Playfair Display",
-          Georgia,
+          700 30px/1.1 Georgia,
           serif;
         letter-spacing: 0.02em;
-        color: var(--navy);
       }
       header.br em {
         display: block;
@@ -141,10 +119,9 @@
       .card {
         background: var(--sf);
         border: 1px solid var(--ln);
-        border-radius: 0;
+        border-radius: 14px;
         padding: 30px;
         margin-bottom: 26px;
-        box-shadow: 0 10px 30px rgba(1, 20, 37, 0.06);
       }
       .g {
         display: grid;
@@ -162,19 +139,10 @@
         width: 100%;
         padding: 12px;
         border: 1px solid var(--ln);
-        border-radius: 0;
-        background: #fff;
+        border-radius: 6px;
+        background: var(--bg);
         color: var(--ink);
         font: inherit;
-        transition:
-          border-color 0.2s,
-          box-shadow 0.2s;
-      }
-      select:focus,
-      input:focus {
-        border-color: var(--ac);
-        box-shadow: 0 0 0 3px rgba(62, 108, 180, 0.12);
-        outline: 0;
       }
       .row {
         display: grid;
@@ -188,32 +156,17 @@
         border-top: 0;
       }
       button {
-        font:
-          600 0.9rem "Poppins",
-          Arial,
-          sans-serif;
+        font: inherit;
         padding: 14px 28px;
-        border-radius: 0;
+        border-radius: 8px;
         border: 1px solid var(--ac);
         background: var(--ac);
         color: var(--acf);
         cursor: pointer;
-        transition:
-          background 0.2s,
-          border-color 0.2s;
-      }
-      button:hover {
-        background: var(--navy);
-        border-color: var(--navy);
       }
       button.s {
         background: none;
         color: var(--ac);
-      }
-      button.s:hover {
-        background: var(--navy);
-        border-color: var(--navy);
-        color: #fff;
       }
       button:focus-visible,
       select:focus-visible,
@@ -237,16 +190,14 @@
       .kp div {
         background: var(--bg);
         border: 1px solid var(--ln);
-        border-radius: 0;
+        border-radius: 12px;
         padding: 18px;
       }
       .kp b {
         display: block;
         font:
-          700 34px "Playfair Display",
-          Georgia,
+          700 34px Georgia,
           serif;
-        color: var(--navy);
       }
       .kp small {
         color: var(--mut);
@@ -258,6 +209,9 @@
         color: #fff;
         font-size: 12px;
         white-space: nowrap;
+      }
+      a {
+        color: var(--ac);
       }
       .tw {
         overflow-x: auto;
@@ -319,7 +273,6 @@
         font-size: clamp(28px, 5vw, 42px);
         line-height: 1.15;
         margin-bottom: 14px;
-        color: var(--navy);
       }
       .hero p {
         max-width: 680px;
@@ -335,15 +288,15 @@
       .pk div {
         background: var(--sf);
         border: 1px solid var(--ln);
-        border-top: 4px solid var(--navy);
-        border-radius: 0;
+        border-top: 4px solid var(--warm);
+        border-radius: 12px;
         padding: 20px;
       }
       .pk div:first-child {
         border-top-color: var(--ac);
       }
       .pk div:last-child {
-        border-top-color: var(--navy);
+        border-top-color: var(--deep);
       }
       .pk b {
         display: block;
@@ -359,14 +312,6 @@
       .intro p {
         color: var(--mut);
         max-width: 680px;
-      }
-      a {
-        color: var(--ac);
-        text-decoration: underline;
-        text-underline-offset: 3px;
-      }
-      a:hover {
-        color: var(--navy);
       }
       @media (max-width: 560px) {
         .row {

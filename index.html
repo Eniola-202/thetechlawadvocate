@@ -9,6 +9,410 @@
 <link href="plugins/revolution/css/layers.css" rel="stylesheet" type="text/css"><!-- REVOLUTION LAYERS STYLES -->
 <link href="plugins/revolution/css/navigation.css" rel="stylesheet" type="text/css"><!-- REVOLUTION NAVIGATION STYLES -->
 <link href="css/style.css" rel="stylesheet">
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #142b4c;
+            background: #f3f5f8;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            background: #ffffff;
+            min-height: 74px;
+            padding: 0 3.2%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #e5e8ed;
+        }
+
+        .navbar .brand {
+            font-family: Georgia, serif;
+            font-size: 22px;
+            font-weight: bold;
+            color: #10294b;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            height: 74px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            color: #172b49;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            border-bottom: 3px solid transparent;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #10294b;
+            border-bottom-color: #008f87;
+            font-weight: bold;
+        }
+
+        /* PARTNERS SECTION */
+
+        .partners-section {
+            background: #f3f5f8;
+            padding: 55px 5.7% 65px;
+        }
+
+        .section-heading {
+            margin-bottom: 42px;
+            text-align: center;
+        }
+
+        .section-heading h1 {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 52px;
+            color: #10294b;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+            color: #536783;
+            font-size: 17px;
+            max-width: 590px;
+            line-height: 1.65;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* PARTNER CARDS */
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .partner-card {
+            background: #ffffff;
+            border: 1px solid #e1e6ee;
+            border-radius: 17px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* LOGO AREAS */
+
+        .partner-logo {
+            height: 288px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            gap: 22px;
+        }
+
+        .emerging-logo {
+            background: #0c1739;
+            color: #ffffff;
+        }
+
+        .emerging-logo .logo-text h2 {
+            color: #ffffff;
+        }
+
+        .hm-logo {
+            background: #f7f1e2;
+            color: #10294b;
+        }
+
+        .logo-text h2 {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 29px;
+            line-height: 1.3;
+            white-space: nowrap;
+        }
+
+        .logo-text span {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-top: 7px;
+            color: #b8c5dc;
+        }
+
+        .hm-logo .logo-text span {
+            color: #64758f;
+        }
+
+        /* EMERGING TECH GLOBAL SVG MARK */
+
+        .emerging-logo .partner-mark {
+            width: 82px;
+            height: 82px;
+            min-width: 82px;
+            flex: none;
+        }
+
+        /* HARRISON & MORRISON SHIELD */
+
+        .shield-logo {
+            width: 68px;
+            height: 82px;
+            min-width: 68px;
+            background: #10294b;
+            color: #ffffff;
+            clip-path: polygon(50% 0, 100% 16%, 100% 55%,
+                90% 77%, 50% 100%, 10% 77%, 0 55%, 0 16%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .shield-logo span {
+            font-family: Georgia, serif;
+            font-weight: bold;
+            font-size: 20px;
+            color: #ffffff;
+            border-top: 2px solid #e6ae16;
+            border-bottom: 2px solid #e6ae16;
+        }
+
+        /* CARD CONTENT */
+
+        .partner-content {
+            padding: 26px 28px 28px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .partner-content h2 {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 25px;
+            color: #10294b;
+            margin-bottom: 16px;
+        }
+
+        .partner-content p {
+            font-size: 14px;
+            color: #536783;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .partner-content ul {
+            padding-left: 19px;
+            margin-bottom: 22px;
+            color: #142b4c;
+            font-size: 14px;
+            line-height: 1.65;
+        }
+
+        /* ACTION BUTTONS */
+
+        .partner-btn {
+            display: inline-block;
+            background: #10294b;
+            color: #ffffff;
+            padding: 14px 24px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: auto;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .partner-btn:hover {
+            background: #244d7c;
+            transform: translateY(-2px);
+        }
+
+        /* PARTNERSHIP CTA */
+
+        .partnership-cta {
+            background: #10294b;
+            color: #ffffff;
+            text-align: center;
+            padding: 48px 20px 50px;
+        }
+
+        .partnership-cta h2 {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .partnership-cta p {
+            color: #c5d0e0;
+            font-size: 14px;
+            margin-bottom: 21px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: #ffffff;
+            color: #10294b;
+            padding: 14px 25px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .cta-btn:hover {
+            background: #e8edf4;
+            transform: translateY(-2px);
+        }
+
+        /* FOOTER */
+
+        .partners-footer {
+            background: #f3f5f8;
+            text-align: center;
+            padding: 22px 15px;
+            color: #64758f;
+            font-size: 11px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 900px) {
+            .partners-grid {
+                gap: 18px;
+            }
+
+            .partner-logo {
+                height: 230px;
+                padding: 20px;
+                gap: 14px;
+            }
+
+            .logo-text h2 {
+                font-size: 22px;
+                white-space: normal;
+            }
+
+            .emerging-logo .partner-mark {
+                width: 65px;
+                height: 65px;
+                min-width: 65px;
+            }
+
+            .shield-logo {
+                width: 58px;
+                height: 72px;
+                min-width: 58px;
+            }
+
+            .partner-content {
+                padding: 23px 20px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                padding: 15px 5%;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .navbar .brand {
+                font-size: 21px;
+            }
+
+            .nav-links {
+                gap: 17px;
+                height: 40px;
+                max-width: 100%;
+                overflow-x: auto;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+                white-space: nowrap;
+            }
+
+            .partners-section {
+                padding: 40px 5% 45px;
+            }
+
+            .section-heading {
+                margin-bottom: 28px;
+            }
+
+            .section-heading h1 {
+                font-size: 40px;
+            }
+
+            .section-heading p {
+                font-size: 15px;
+            }
+
+            .partners-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .partner-logo {
+                height: 220px;
+            }
+
+            .logo-text h2 {
+                font-size: 24px;
+            }
+
+            .partner-content h2 {
+                font-size: 23px;
+            }
+
+            .partnership-cta {
+                padding: 42px 20px;
+            }
+
+            .partnership-cta h2 {
+                font-size: 25px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .nav-links {
+                gap: 12px;
+            }
+
+            .partner-logo {
+                gap: 12px;
+                padding: 15px;
+            }
+
+            .logo-text h2 {
+                font-size: 20px;
+            }
+
+            .logo-text span {
+                font-size: 8px;
+                letter-spacing: 1px;
+            }
+        }
+</style>
 
 <link rel="shortcut icon" href="images/shield.png" type="image/x-icon">
 <link rel="icon" href="images/shield.png" type="image/x-icon">
@@ -137,10 +541,10 @@
           </li>
         </ul>
         <ul class="social-links">
-          <li><a href="https://www.linkedin.com/in/yisa-braimoh-3b2978129"><i class="fab fa-twitter"></i></a></li>
+          <li><a href="https://x.com/techlawadvocate"><i class="fab fa-twitter"></i></a></li>
             
-          <li><a href="#"><i class="fab fa-pinterest"></i></a></li>
-          <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+           
+           
         </ul>
       </nav>
     </div>
@@ -696,9 +1100,9 @@ Issues surrounding artificial intelligence, blockchain and digital assets, data 
       </div>
       <div class="carousel-outer">
           <!-- Testimonial Block -->
-          <div class="testimonial-block">
-            <div class="inner-box">
-              <div class="text">Welcome to Tech Law Advocates <br>
+          <div class="testimonial-block centered">
+            <div class="inner-box size">
+              <div class="text text-block">Welcome to Tech Law Advocates <br>
 
 We combine legal knowledge, regulatory insight and practical technology to help clients innovate responsibly. We advise on technology, privacy, cybersecurity and regulatory risk, and support digital businesses through compliance, transactions and disputes.
 
@@ -778,75 +1182,151 @@ Our work sits where law meets technology, protecting people, organizations and r
 
   <!-- client Section -->
   <section class="clients-section">
-    <div class="auto-container">
-      <div class="sec-title text-center"> <span class="sub-title">OUR PARTNERS</span> </div>
-      <div class="clients-carousel owl-carousel owl-theme"> 
-        <!-- client block -->
-        <div class="client-block">
-          <div class="inner-box">
-            <div class="image-box">
-              <figure class="image"><a href="cyber-calculator.html"><h4 class="title"> Harrison &amp; Morrison Insurance Brokers</h4></a></figure>
-            </div>
-          </div>
+    <section class="partners-section">
+
+        <div class="section-heading">
+            <h1>Our partners</h1>
+            <p>
+                Organizations we work with to bring legal, regulatory
+                and risk expertise together with practical technology.
+            </p>
         </div>
-        <!-- client block -->
-        <div class="client-block">
-          <div class="inner-box">
-            <div class="image-box">
-              <figure class="image"><a href="cyber-calculator.html"><img src="images/resource/client1-2.png" alt="Image"></a></figure>
+
+
+        <!-- PARTNER CARDS -->
+        <div class="partners-grid">
+
+            <!-- EMERGING TECH GLOBAL -->
+            <div class="partner-card">
+
+                <div class="partner-logo emerging-logo">
+
+                    <svg
+                        class="partner-mark"
+                        width="82"
+                        height="82"
+                        viewBox="0 0 80 80"
+                        role="img"
+                        aria-label="Emerging Tech Global logo"
+                    >
+                        <defs>
+                            <radialGradient id="lg1" cx=".35" cy=".3" r=".9">
+                                <stop offset="0" stop-color="#3b82f6" />
+                                <stop offset="1" stop-color="#1e1b6b" />
+                            </radialGradient>
+                            <linearGradient id="lg2" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0" stop-color="#22d3ee" />
+                                <stop offset=".5" stop-color="#a855f7" />
+                                <stop offset="1" stop-color="#f59e0b" />
+                            </linearGradient>
+                        </defs>
+                        <circle cx="40" cy="40" r="30" fill="url(#lg1)" />
+                        <g fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.5">
+                            <ellipse cx="40" cy="40" rx="12" ry="30" />
+                            <path d="M10 40h60M14 25q26 8 52 0M14 55q26-8 52 0" />
+                        </g>
+                        <g stroke="#67e8f9" stroke-width="1.5">
+                            <path d="M28 30 52 28 40 46 28 30M40 46 30 56M40 46 54 50" />
+                        </g>
+                        <circle cx="28" cy="30" r="3.2" fill="#22d3ee" />
+                        <circle cx="52" cy="28" r="3.2" fill="#f472b6" />
+                        <circle cx="40" cy="46" r="3.6" fill="#fbbf24" />
+                        <circle cx="30" cy="56" r="3" fill="#a3e635" />
+                        <circle cx="54" cy="50" r="3" fill="#c084fc" />
+                        <ellipse
+                            cx="40"
+                            cy="40"
+                            rx="37"
+                            ry="12"
+                            transform="rotate(-25 40 40)"
+                            fill="none"
+                            stroke="url(#lg2)"
+                            stroke-width="3.5"
+                        />
+                        <circle
+                            cx="73.5"
+                            cy="24.4"
+                            r="4.5"
+                            fill="#fbbf24"
+                            stroke="#fff"
+                            stroke-width="1.5"
+                        />
+                    </svg>
+
+                    <div class="logo-text">
+                        <h2>Emerging Tech Global</h2>
+                        <span>RISK MANAGEMENT CONSULTANCY</span>
+                    </div>
+
+                </div>
+
+                <div class="partner-content">
+
+                    <h2>Emerging Tech Global</h2>
+
+                    <p>
+                        A risk management consultancy offering ISO
+                        31000-aligned enterprise and industry risk
+                        assessment, readiness diagnostics and
+                        masterclass programmes for organizations,
+                        agencies and establishments.
+                    </p>
+
+                    <ul>
+                        <li>Enterprise and industry risk self-assessment</li>
+                        <li>Readiness reports and mitigation plans</li>
+                        <li>Executive and enterprise risk masterclasses</li>
+                    </ul>
+
+                    <a href="emerging-tech.html" class="partner-btn">
+                        Start Your Risk Self-Assessment
+                    </a>
+
+                </div>
             </div>
-          </div>
-        </div>
-        <!-- client block -->
-        <div class="client-block">
-          <div class="inner-box">
-            <div class="image-box">
-              <figure class="image"><a href="cyber-calculator.html"><h4 class="title"> Harrison &amp; Morrison Insurance Brokers</h4></a></figure>
+
+
+            <!-- HARRISON & MORRISON -->
+            <div class="partner-card">
+
+                <div class="partner-logo hm-logo">
+
+                    <div class="shield-logo">
+                        <span>H&M</span>
+                    </div>
+
+                    <div class="logo-text">
+                        <h2>Harrison & Morrison</h2>
+                        <span>INSURANCE BROKERS</span>
+                    </div>
+
+                </div>
+
+                <div class="partner-content">
+
+                    <h2>Harrison & Morrison</h2>
+
+                    <p>
+                        NAICOM-registered insurance brokers in Nigeria,
+                        providing the indicative Cyber Insurance
+                        Premium Calculator on the TLA platform.
+                    </p>
+
+                    <ul>
+                        <li>Indicative cyber insurance premium calculator</li>
+                        <li>NAICOM-registered insurance brokerage</li>
+                    </ul>
+
+                    <a href="cyber-calculator.html" class="partner-btn">
+                        Calculate Your Indicative Premium
+                    </a>
+
+                </div>
             </div>
-          </div>
+
         </div>
-        <!-- client block -->
-        <div class="client-block">
-          <div class="inner-box">
-            <div class="image-box">
-              <figure class="image"><a href="cyber-calculator.html"><img src="images/resource/client1-4.png" alt="Image"></a></figure>
-            </div>
-          </div>
-        </div>
-        <!-- client block -->
-        <div class="client-block">
-          <div class="inner-box">
-            <div class="image-box">
-              <figure class="image"><a href="cyber-calculator.html"><h4 class="title"> Harrison &amp; Morrison Insurance Brokers</h4></a></figure>
-            </div>
-          </div>
-        </div>
-        <!-- client block -->
-        <div class="client-block">
-          <div class="inner-box">
-            <div class="image-box">
-              <figure class="image"><a href="cyber-calculator.html"><img src="images/resource/client1-2.png" alt="Image"></a></figure>
-            </div>
-          </div>
-        </div>
-        <!-- client block -->
-        <div class="client-block">
-          <div class="inner-box">
-            <div class="image-box">
-              <figure class="image"><a href="cyber-calculator.html"><h4 class="title"> Harrison &amp; Morrison Insurance Brokers</h4></a></figure>
-            </div>
-          </div>
-        </div>
-        <!-- client block -->
-        <div class="client-block">
-          <div class="inner-box">
-            <div class="image-box">
-              <figure class="image"><a href="cyber-calculator.html"><img src="images/resource/client1-2.png" alt="Image"></a></figure>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+
+    </section>
   </section>
   <!-- End client Section -->
 
@@ -973,212 +1453,269 @@ Our work sits where law meets technology, protecting people, organizations and r
           </div>
         </div>
         <!-- Content Column -->
-        <div class="content-column col-xl-8">
-          <div class="inner-column">
-            <div class="carousel-outer">
-              <div class="testimonial-carousel owl-carousel owl-theme default-dots"> 
-                <!-- Blog Block Two-->
+        
+<!-- Content Column -->
+<div class="content-column col-xl-8">
+    <div class="inner-column">
+        <div class="carousel-outer">
+
+            <div class="testimonial-carousel owl-carousel owl-theme default-dots">
+
+                <!-- NEWS 1: TECHPOINT AFRICA -->
                 <div class="blog-block-two">
-                  <div class="inner-box">
-                    <div class="image-box">
-                      <figure class="image">
-                        
-                          <img src="images/digital_justice_image_352x238.jpg" alt="Image">
-                          <img src="images/digital_justice_image_352x238.jpg" alt="Image">
-                        
-                      </figure>
-                      <span class="date"> <strong>25 <span>Jun</span> </strong> </span>
+                    <div class="inner-box">
+
+                        <div class="image-box">
+                            <figure class="image">
+                                <a href="https://www.linkedin.com/posts/techpointafrica_protecting-customer-data-requires-more-than-activity-7467605748747923456-i_wq"
+                                   target="_blank" rel="noopener noreferrer">
+                                    <img src="images/policies_image_352x238.jpg"
+                                         alt="Data protection and operational efficiency">
+                                    <img src="images/policies_image_352x238.jpg"
+                                         alt="Data protection and operational efficiency">
+                                </a>
+                            </figure>
+
+                            <span class="date">
+                                <strong></strong>
+                            </span>
+                        </div>
+
+                        <div class="content-box">
+                            <ul class="post-meta">
+                                <li><i class="fal fa-user"></i> Techpoint Africa</li>
+                                <li><i class="fal fa-comments"></i> Data Protection</li>
+                            </ul>
+
+                            <h4 class="title">
+                                <a href="https://www.linkedin.com/posts/techpointafrica_protecting-customer-data-requires-more-than-activity-7467605748747923456-i_wq"
+                                   target="_blank" rel="noopener noreferrer">
+                                    Balancing Data Protection and Operational Efficiency
+                                </a>
+                            </h4>
+
+                            <p>
+                                Protecting customer data requires more than security
+                                measures. Organisations must balance data protection
+                                controls with operational efficiency, reporting and
+                                business decision-making.
+                            </p>
+
+                            <a href="https://www.linkedin.com/posts/techpointafrica_protecting-customer-data-requires-more-than-activity-7467605748747923456-i_wq"
+                               target="_blank" rel="noopener noreferrer">
+                                Read  Post <i class="fa fa-arrow-right"></i>
+                            </a>
+                        </div>
+
                     </div>
-                    <div class="content-box">
-                      <ul class="post-meta">
-                        <li><i class="fal fa-user"></i>Tech Law Advocates</li>
-                        <li><i class="fal fa-comments"></i>Legal Update</li>
-                      </ul>
-                      <h4 class="title">Why technology regulation must evolve with innovation</h4>
-                     
-                    </div>
-                  </div>
                 </div>
-                <!-- Blog Block Two-->
+
+
+                <!-- NEWS 2: TECHCABAL -->
                 <div class="blog-block-two">
-                  <div class="inner-box">
-                    <div class="image-box">
-                      <figure class="image">
-                        
-                          <img src="images/policies_image_352x238.jpg" alt="Image">
-                          <img src="images/policies_image_352x238.jpg" alt="Image">
-                        
-                      </figure>
-                      <span class="date"> <strong>25 <span>Jun</span> </strong> </span>
+                    <div class="inner-box">
+
+                        <div class="image-box">
+                            <figure class="image">
+                                <a href="https://www.linkedin.com/posts/techcabal_court-says-truecallers-consent-doesnt-cover-activity-7508557387637813248-pwAh"
+                                   target="_blank" rel="noopener noreferrer">
+                                    <img src="images/digital_justice_image_352x238.jpg"
+                                         alt="Data privacy and digital platforms">
+                                    <img src="images/digital_justice_image_352x238.jpg"
+                                         alt="Data privacy and digital platforms">
+                                </a>
+                            </figure>
+
+                            <span class="date">
+                                <strong></strong>
+                            </span>
+                        </div>
+
+                        <div class="content-box">
+                            <ul class="post-meta">
+                                <li><i class="fal fa-user"></i> TechCabal</li>
+                                <li><i class="fal fa-comments"></i> Technology Law</li>
+                            </ul>
+
+                            <h4 class="title">
+                                <a href="https://www.linkedin.com/posts/techcabal_court-says-truecallers-consent-doesnt-cover-activity-7508557387637813248-pwAh"
+                                   target="_blank" rel="noopener noreferrer">
+                                    Nigeria Court Ruling Complicates Data Sharing on Digital Platforms
+                                </a>
+                            </h4>
+
+                            <p>
+                                A Lagos High Court ruling examines whether consent
+                                given by an app user can extend to the personal data
+                                of individuals whose contact information appears
+                                in their address book.
+                            </p>
+
+                            <a href="https://www.linkedin.com/posts/techcabal_court-says-truecallers-consent-doesnt-cover-activity-7508557387637813248-pwAh"
+                               target="_blank" rel="noopener noreferrer">
+                                Read  Post <i class="fa fa-arrow-right"></i>
+                            </a>
+                        </div>
+
                     </div>
-                    <div class="content-box">
-                      <ul class="post-meta">
-                        <li><i class="fal fa-user"></i>Tech Law Advocates</li>
-                        <li><i class="fal fa-comments"></i>Legal Update</li>
-                      </ul>
-                      <h4 class="title">Protecting data in the digital economy</h4>
-                     
-                    </div>
-                  </div>
                 </div>
-                <!-- Blog Block Two-->
+
+
+                <!-- NEWS 3: TECHAFRICA NEWS -->
                 <div class="blog-block-two">
-                  <div class="inner-box">
-                    <div class="image-box">
-                      <figure class="image">
-                        
-                          <img src="images/technology_law_image_352x238.jpg" alt="Image">
-                          <img src="images/technology_law_image_352x238.jpg" alt="Image">
-                        
-                      </figure>
-                      <span class="date"> <strong>25 <span>Jun</span> </strong> </span>
+                    <div class="inner-box">
+
+                        <div class="image-box">
+                            <figure class="image">
+                                <a href="https://www.linkedin.com/posts/tech-africa-news_cybersecurity-tops-risk-list-for-african-activity-7416440233178697728-a3DO"
+                                   target="_blank" rel="noopener noreferrer">
+                                    <img src="images/technology_law_image_352x238.jpg"
+                                         alt="Cybersecurity risks facing African businesses">
+                                    <img src="images/technology_law_image_352x238.jpg"
+                                         alt="Cybersecurity risks facing African businesses">
+                                </a>
+                            </figure>
+
+                            <span class="date">
+                                <strong></strong>
+                            </span>
+                        </div>
+
+                        <div class="content-box">
+                            <ul class="post-meta">
+                                <li><i class="fal fa-user"></i> TechAfrica News</li>
+                                <li><i class="fal fa-comments"></i> Cybersecurity</li>
+                            </ul>
+
+                            <h4 class="title">
+                                <a href="https://www.linkedin.com/posts/tech-africa-news_cybersecurity-tops-risk-list-for-african-activity-7416440233178697728-a3DO"
+                                   target="_blank" rel="noopener noreferrer">
+                                    Cybersecurity Tops Risk List for African Businesses in 2026
+                                </a>
+                            </h4>
+
+                            <p>
+                                A 2026 industry risk report identifies cybersecurity
+                                as a leading concern for African businesses,
+                                highlighting AI-enhanced attacks, digital
+                                vulnerabilities and the need for stronger defences.
+                            </p>
+
+                            <a href="https://www.linkedin.com/posts/tech-africa-news_cybersecurity-tops-risk-list-for-african-activity-7416440233178697728-a3DO"
+                               target="_blank" rel="noopener noreferrer">
+                                Read  Post <i class="fa fa-arrow-right"></i>
+                            </a>
+                        </div>
+
                     </div>
-                    <div class="content-box">
-                      <ul class="post-meta">
-                        <li><i class="fal fa-user"></i>Tech Law Advocates</li>
-                        <li><i class="fal fa-comments"></i>Legal Update</li>
-                      </ul>
-                      <h4 class="title">Technology law and the future of digital business</h4>
-                     
-                    </div>
-                  </div>
                 </div>
-                <!-- Blog Block Two-->
+
+
+                <!-- NEWS 4: TECHCABAL -->
                 <div class="blog-block-two">
-                  <div class="inner-box">
-                    <div class="image-box">
-                      <figure class="image">
-                        
-                          <img src="images/digital_justice_image_352x238.jpg" alt="Image">
-                          <img src="images/digital_justice_image_352x238.jpg" alt="Image">
-                        
-                      </figure>
-                      <span class="date"> <strong>25 <span>Jun</span> </strong> </span>
+                    <div class="inner-box">
+
+                        <div class="image-box">
+                            <figure class="image">
+                                <a href="https://www.linkedin.com/posts/techcabal_nigeria-wants-more-critical-data-stored-at-activity-7510407379595923456-IkJl"
+                                   target="_blank" rel="noopener noreferrer">
+                                    <img src="images/policies_image_352x238.jpg"
+                                         alt="Nigeria data sovereignty and regulation">
+                                    <img src="images/policies_image_352x238.jpg"
+                                         alt="Nigeria data sovereignty and regulation">
+                                </a>
+                            </figure>
+
+                            <span class="date">
+                                <strong></strong>
+                            </span>
+                        </div>
+
+                        <div class="content-box">
+                            <ul class="post-meta">
+                                <li><i class="fal fa-user"></i> TechCabal</li>
+                                <li><i class="fal fa-comments"></i> Digital Regulation</li>
+                            </ul>
+
+                            <h4 class="title">
+                                <a href="https://www.linkedin.com/posts/techcabal_nigeria-wants-more-critical-data-stored-at-activity-7510407379595923456-IkJl"
+                                   target="_blank" rel="noopener noreferrer">
+                                    Nigeria's Data Sovereignty Challenges: CBN vs NITDA
+                                </a>
+                            </h4>
+
+                            <p>
+                                Nigeria's data localisation requirements raise
+                                questions about regulatory responsibilities,
+                                cloud infrastructure, compliance obligations
+                                and the coordination between CBN and NITDA.
+                            </p>
+
+                            <a href="https://www.linkedin.com/posts/techcabal_nigeria-wants-more-critical-data-stored-at-activity-7510407379595923456-IkJl"
+                               target="_blank" rel="noopener noreferrer">
+                                Read  Post <i class="fa fa-arrow-right"></i>
+                            </a>
+                        </div>
+
                     </div>
-                    <div class="content-box">
-                      <ul class="post-meta">
-                        <li><i class="fal fa-user"></i>Tech Law Advocates</li>
-                        <li><i class="fal fa-comments"></i>Legal Update</li>
-                      </ul>
-                      <h4 class="title">Why technology regulation must evolve with innovation</h4>
-                     
-                    </div>
-                  </div>
                 </div>
-                <!-- Blog Block Two-->
+
+
+                <!-- NEWS 5: TECHAFRICA NEWS -->
                 <div class="blog-block-two">
-                  <div class="inner-box">
-                    <div class="image-box">
-                      <figure class="image">
-                        
-                          <img src="images/policies_image_352x238.jpg" alt="Image">
-                          <img src="images/policies_image_352x238.jpg" alt="Image">
-                        
-                      </figure>
-                      <span class="date"> <strong>25 <span>Jun</span> </strong> </span>
+                    <div class="inner-box">
+
+                        <div class="image-box">
+                            <figure class="image">
+                                <a href="https://www.linkedin.com/posts/tech-africa-news_africas-digital-progress-at-risk-mobile-activity-7389606483245641728-EDo8"
+                                   target="_blank" rel="noopener noreferrer">
+                                    <img src="images/digital_justice_image_352x238.jpg"
+                                         alt="Mobile fraud and digital security in Africa">
+                                    <img src="images/digital_justice_image_352x238.jpg"
+                                         alt="Mobile fraud and digital security in Africa">
+                                </a>
+                            </figure>
+
+                            <span class="date">
+                                <strong></strong>
+                            </span>
+                        </div>
+
+                        <div class="content-box">
+                            <ul class="post-meta">
+                                <li><i class="fal fa-user"></i> TechAfrica News</li>
+                                <li><i class="fal fa-comments"></i> Cybersecurity & Advocacy</li>
+                            </ul>
+
+                            <h4 class="title">
+                                <a href="https://www.linkedin.com/posts/tech-africa-news_africas-digital-progress-at-risk-mobile-activity-7389606483245641728-EDo8"
+                                   target="_blank" rel="noopener noreferrer">
+                                    Africa's Digital Progress at Risk: Mobile Fraud and the Scam Economy
+                                </a>
+                            </h4>
+
+                            <p>
+                                Mobile fraud and cybercrime threaten digital trust
+                                across Africa. The report examines regulatory gaps,
+                                digital literacy and the importance of stronger
+                                cybersecurity collaboration.
+                            </p>
+
+                            <a href="https://www.linkedin.com/posts/tech-africa-news_africas-digital-progress-at-risk-mobile-activity-7389606483245641728-EDo8"
+                               target="_blank" rel="noopener noreferrer">
+                                Read  Post <i class="fa fa-arrow-right"></i>
+                            </a>
+                        </div>
+
                     </div>
-                    <div class="content-box">
-                      <ul class="post-meta">
-                        <li><i class="fal fa-user"></i>Tech Law Advocates</li>
-                        <li><i class="fal fa-comments"></i>Legal Update</li>
-                      </ul>
-                      <h4 class="title">Protecting data in the digital economy</h4>
-                     
-                    </div>
-                  </div>
                 </div>
-                <!-- Blog Block Two-->
-                <div class="blog-block-two">
-                  <div class="inner-box">
-                    <div class="image-box">
-                      <figure class="image">
-                        
-                          <img src="images/technology_law_image_352x238.jpg" alt="Image">
-                          <img src="images/technology_law_image_352x238.jpg" alt="Image">
-                        
-                      </figure>
-                      <span class="date"> <strong>25 <span>Jun</span> </strong> </span>
-                    </div>
-                    <div class="content-box">
-                      <ul class="post-meta">
-                        <li><i class="fal fa-user"></i>Tech Law Advocates</li>
-                        <li><i class="fal fa-comments"></i>Legal Update</li>
-                      </ul>
-                      <h4 class="title">Technology law and the future of digital business</h4>
-                     
-                    </div>
-                  </div>
-                </div>
-                <!-- Blog Block Two-->
-                <div class="blog-block-two">
-                  <div class="inner-box">
-                    <div class="image-box">
-                      <figure class="image">
-                        
-                          <img src="images/digital_justice_image_352x238.jpg" alt="Image">
-                          <img src="images/digital_justice_image_352x238.jpg" alt="Image">
-                        
-                      </figure>
-                      <span class="date"> <strong>25 <span>Jun</span> </strong> </span>
-                    </div>
-                    <div class="content-box">
-                      <ul class="post-meta">
-                        <li><i class="fal fa-user"></i>Tech Law Advocates</li>
-                        <li><i class="fal fa-comments"></i>Legal Update</li>
-                      </ul>
-                      <h4 class="title">Why technology regulation must evolve with innovation</h4>
-                     
-                    </div>
-                  </div>
-                </div>
-                <!-- Blog Block Two-->
-                <div class="blog-block-two">
-                  <div class="inner-box">
-                    <div class="image-box">
-                      <figure class="image">
-                        
-                          <img src="images/policies_image_352x238.jpg" alt="Image">
-                          <img src="images/policies_image_352x238.jpg" alt="Image">
-                        
-                      </figure>
-                      <span class="date"> <strong>25 <span>Jun</span> </strong> </span>
-                    </div>
-                    <div class="content-box">
-                      <ul class="post-meta">
-                        <li><i class="fal fa-user"></i>Tech Law Advocates</li>
-                        <li><i class="fal fa-comments"></i>Legal Update</li>
-                      </ul>
-                      <h4 class="title">Protecting data in the digital economy</h4>
-                     
-                    </div>
-                  </div>
-                </div>
-                <!-- Blog Block Two-->
-                <div class="blog-block-two">
-                  <div class="inner-box">
-                    <div class="image-box">
-                      <figure class="image">
-                        
-                          <img src="images/technology_law_image_352x238.jpg" alt="Image">
-                          <img src="images/technology_law_image_352x238.jpg" alt="Image">
-                        
-                      </figure>
-                      <span class="date"> <strong>25 <span>Jun</span> </strong> </span>
-                    </div>
-                    <div class="content-box">
-                      <ul class="post-meta">
-                        <li><i class="fal fa-user"></i>Tech Law Advocates</li>
-                        <li><i class="fal fa-comments"></i>Legal Update</li>
-                      </ul>
-                      <h4 class="title">Technology law and the future of digital business</h4>
-                     
-                    </div>
-                  </div>
-                </div>
-              </div>
+
             </div>
-          </div>
+
         </div>
+    </div>
+</div>
+
       </div>
     </div>
   </section>
@@ -1251,8 +1788,8 @@ Our work sits where law meets technology, protecting people, organizations and r
           <div class="copyright-text">© Tech Law Advocates. All rights reserved.</div>
           <ul class="social-icon-two">
               
-            <li><a href="https://www.linkedin.com/in/yisa-braimoh-3b2978129"><i class="fab fa-twitter"></i></a></li>
-            <li><a href="https://www.linkedin.com/in/yisa-braimoh-3b2978129"><i class="fab fa-linkedin-in"></i></a></li>
+            <li><a href="https://x.com/techlawadvocate"><i class="fab fa-twitter"></i></a></li>
+            <li><a href="https://www.linkedin.com/company/tech-law-advocates/"><i class="fab fa-linkedin-in"></i></a></li>
           </ul>
         </div>
       </div>

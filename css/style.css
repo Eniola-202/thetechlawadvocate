@@ -470,7 +470,45 @@ li {
   margin: 0 auto;
   width: 100%;
 }
+  .text-block{
+    text-align: justify;
+  }
+  .blog-details__text-2{
+    font-size: 14px;
+  }
+  .logoh {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+}
+.size{
+  width: 50%;
+}
+.logoh > div {
+    display: flex;
+    align-items: center;
+}
+.centered{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.logoh .feature-divider {
+    width: 1px;
+    height: 40px;
+    background: #3E6CB4;
+    opacity: 0.5;
+    flex-shrink: 0;
+}
 
+.logoh a {
+    text-decoration: none;
+}
+
+.logoh h4 {
+    margin: 0;
+}
 .centerd{
   justify-content: center;
   /* align-items: center; */
