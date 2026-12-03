@@ -762,11 +762,43 @@
         "Risk appetite",
         "Results",
       ];
-      let st = { step: 0, pf: {}, a: {}, ap: {} };
-      try {
-        const x = localStorage.getItem("etgl-ra");
-        if (x) st = Object.assign(st, JSON.parse(x));
-      } catch (e) {}
+      
+      const defaultState = {
+    step: 0,
+    pf: {},
+    a: {},
+    ap: {}
+};
+
+let st = { ...defaultState };
+
+try {
+    const saved = localStorage.getItem("etgl-ra");
+
+    if (saved) {
+        const parsed = JSON.parse(saved);
+
+        if (parsed && typeof parsed === "object") {
+            st = {
+                step: Number.isInteger(Number(parsed.step))
+                    ? Math.max(0, Math.min(4, Number(parsed.step)))
+                    : 0,
+
+                pf: parsed.pf && typeof parsed.pf === "object"
+                    ? parsed.pf : {},
+
+                a: parsed.a && typeof parsed.a === "object"
+                    ? parsed.a : {},
+
+                ap: parsed.ap && typeof parsed.ap === "object"
+                    ? parsed.ap : {}
+            };
+        }
+    }
+} catch (error) {
+    console.error("Unable to restore assessment:", error);
+    st = { ...defaultState };
+}
       const save = () => {
         try {
           localStorage.setItem("etgl-ra", JSON.stringify(st));
@@ -788,15 +820,19 @@
           .join("");
       function cats() {
         const c = E.map((e, i) => ({
-          n: e.n,
-          L: e.L,
-          I: e.I,
-          own: e.own,
-          m: e.m,
-          p: e.p.map((q, j) => [q[0], q[1], st.a[`e${i}_${j}`]]),
-        }));
+    n: String(e.n || "Unnamed risk category"),
+    L: e.L,
+    I: e.I,
+    own: e.own,
+    m: e.m,
+    p: e.p.map((q, j) => [
+        q[0],
+        q[1],
+        st.a[`e${i}_${j}`]
+    ]),
+}));
         c.push({
-          n: "Industry-specific (" + (st.pf.industry || "Other") + ")",
+          n: "Industry-specific (" + String(st.pf.industry || "Other") + ")",
           L: 4,
           I: 4,
           own: "Head of Risk",
@@ -905,7 +941,7 @@
           h += `<div class="card"><h3>Risk appetite exceeded</h3>${flags.map((x) => `<div class="warn"><b>${esc(x.r.n)}</b>: declared appetite is ${AP[st.ap[R.indexOf(x.r)] ?? 1]}, but residual exposure is ${lv(x.r.res)[1]} (${x.r.res}).</div>`).join("")}</div>`;
         h += `<div class="card"><h3>Risk register</h3><div class="tw"><table><tr><th>ID</th><th>Category</th><th>L</th><th>I</th><th>Inherent</th><th>Control</th><th>Residual</th><th>Owner</th><th>Deadline</th></tr>${sorted.map((r, k) => `<tr><td>ETG-${String(k + 1).padStart(3, "0")}</td><td>${esc(r.n)}</td><td>${r.L}</td><td>${r.I}</td><td>${pill(r.inh)}</td><td>${r.ce}/5</td><td>${pill(r.res)}</td><td>${r.own}</td><td>${lv(r.res)[3]}</td></tr>`).join("")}</table></div>
 <p class="fine">Residual = inherent × (1 − control effectiveness ÷ 5), rounded, minimum 1. Control effectiveness is derived from your answers (0 none to 5 excellent).</p>
-${sorted.map((r, k) => `<details><summary>ETG-${String(k + 1).padStart(3, "0")} · ${esc(r.n)} ${pill(r.res)}</summary><dl class="dl"><dt>Risk description</dt><dd>Loss or disruption arising from weaknesses in ${esc(r.n.toLowerCase())} controls</dd><dt>Control gaps</dt><dd>${r.gaps.length ? esc(r.gaps.join("; ")) : "None recorded"}</dd><dt>Recommended treatment</dt><dd>${esc(r.m)}</dd><dt>Treatment strategy</dt><dd>${r.res >= 15 ? "Reduce / transfer (urgent)" : r.res >= 10 ? "Reduce" : r.res >= 5 ? "Reduce or monitor" : "Accept within appetite"}</dd><dt>Risk owner</dt><dd>${r.own}</dd><dt>Priority</dt><dd>${lv(r.res)[1]}</dd><dt>Deadline</dt><dd>${lv(r.res)[3]}</dd><dt>Status / evidence</dt><dd>Open · attach policy, test report or audit evidence on completion</dd></dl></details>`).join("")}</div>
+${sorted.map((r, k) => `<details><summary>ETG-${String(k + 1).padStart(3, "0")} · ${esc(r.n)} ${pill(r.res)}</summary><dl class="dl"><dt>Risk description</dt><dd>Loss or disruption arising from weaknesses in ${esc(String(r.n ?? "general risk").toLowerCase())} controls</dd><dt>Control gaps</dt><dd>${r.gaps.length ? esc(r.gaps.join("; ")) : "None recorded"}</dd><dt>Recommended treatment</dt><dd>${esc(r.m)}</dd><dt>Treatment strategy</dt><dd>${r.res >= 15 ? "Reduce / transfer (urgent)" : r.res >= 10 ? "Reduce" : r.res >= 5 ? "Reduce or monitor" : "Accept within appetite"}</dd><dt>Risk owner</dt><dd>${r.own}</dd><dt>Priority</dt><dd>${lv(r.res)[1]}</dd><dt>Deadline</dt><dd>${lv(r.res)[3]}</dd><dt>Status / evidence</dt><dd>Open · attach policy, test report or audit evidence on completion</dd></dl></details>`).join("")}</div>
 <div class="card"><h3>Mitigation action plan</h3><div class="tw"><table><tr><th>Priority</th><th>Action</th><th>Owner</th><th>Timeline</th></tr>${sorted.map((r) => `<tr><td>${pill(r.res)}</td><td>${esc(r.m)}</td><td>${r.own}</td><td>${lv(r.res)[3]}</td></tr>`).join("")}</table></div></div>
 <div class="card noprint"><h3>Next step with Emerging Tech Global</h3><p>Basic diagnostic (this report) · Professional risk assessment with full register · Enterprise risk management consultancy with stakeholder interviews and board presentation.</p><p><a href="mailto:?subject=Risk%20consultancy%20request%20-%20${encodeURIComponent(st.pf.name || "")}">Request consultancy</a> · <button class="s" data-reset="1">Start a new assessment</button></p></div>
 <p class="fine">Disclaimer: this is a self-reported diagnostic aligned with ISO 31000:2018 guidance. It is not an ISO certification assessment, an audit or a guarantee of compliance, and it does not constitute legal advice.</p>`;
@@ -942,7 +978,48 @@ ${sorted.map((r, k) => `<details><summary>ETG-${String(k + 1).padStart(3, "0")} 
           view();
         }
       });
-      view();
+      window.onerror = function (msg, src, line, column, error) {
+    console.error("Application error:", error || msg);
+
+    const app = document.getElementById("app");
+
+    if (app) {
+        app.innerHTML = `
+            <div class="card">
+                <h3>Something went wrong</h3>
+                <p class="fine">
+                    ${String(msg)}
+                </p>
+                <p class="fine">
+                    Line: ${line}, Column: ${column}
+                </p>
+                <button onclick="location.reload()">
+                    Reload assessment
+                </button>
+            </div>
+        `;
+    }
+
+    return false;
+};
+
+try {
+    view();
+} catch (error) {
+    console.error("Initial rendering failed:", error);
+
+    $a.innerHTML = `
+        <div class="card">
+            <h3>Unable to load assessment</h3>
+            <p class="fine">
+                ${String(error.message)}
+            </p>
+            <button onclick="location.reload()">
+                Try again
+            </button>
+        </div>
+    `;
+}
     </script>
   </body>
 </html>
