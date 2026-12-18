@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>360ai – Learn ChatGPT & Claude in 14 Days</title>
+<meta name="claude:search" content="360ai is a subscription learning platform that teaches people to use AI tools like ChatGPT and Claude in 14 days. Learners pick an age track (kids, teens, adults, 50+), follow bite-sized daily lessons with quizzes, streaks and a prompt coach, then subscribe through a checkout. Similar to Coursiv-style gamified AI courses and Bitesize-style short lessons.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#f6f6f6;--card:#fff;--ink:#011425;--mut:#54595f;--line:#e5e5e5;--acc:#3E6CB4;--acc2:#af997c;--acct:#fff;--ok:#15803d;--bad:#b91c1c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Poppins",sans-serif}
+.w{max-width:980px;margin:0 auto;padding:0 18px}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.logo{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.5px}.logo b{color:#0f766e}
+nav a{color:var(--mut);text-decoration:none;margin-left:16px;font-size:14px}
+.hero{padding:34px 0 26px}
+h1{font-family:"Playfair Display",serif;font-size:clamp(30px,6vw,50px);line-height:1.08;margin:0 0 14px;letter-spacing:-1px}
+h2{font-family:"Playfair Display",serif;font-size:26px;margin:0 0 6px;letter-spacing:-.4px}
+.sub{color:var(--mut);max-width:620px}
+.btn{background:var(--acc);color:var(--acct);border:0;border-radius:10px;padding:12px 20px;font:600 15px inherit;font-family:inherit;cursor:pointer}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+section{padding:26px 0}
+.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.pick{cursor:pointer;transition:.15s}.pick:hover{border-color:var(--acc)}.pick.on{border:2px solid var(--acc);padding:15px}
+.tag{display:inline-block;font-size:12px;background:var(--line);border-radius:99px;padding:2px 10px;color:var(--mut)}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0;font-size:14px;color:var(--mut)}.stats b{color:var(--ink);font-size:20px;display:block}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);width:0;transition:.3s}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:14px 0}
+.d{aspect-ratio:1;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;color:var(--ink);position:relative}
+.d.done{background:var(--acc);color:var(--acct);border-color:var(--acc)}.d.cur{outline:2px solid var(--acc2)}.d.lock{opacity:.45}
+.lesson h3{margin:4px 0 8px;font-size:21px}
+.step{border-left:3px solid var(--acc);padding:2px 0 2px 12px;margin:10px 0}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.opt.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}.opt.x{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+textarea,input,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin:3px 0;color:var(--mut)}.chk.y{color:var(--ok)}
+.price{font-size:34px;font-weight:800}.price small{font-size:14px;color:var(--mut);font-weight:500}
+ul.f{padding-left:18px;margin:10px 0;color:var(--mut);font-size:14px}
+.badge{background:var(--acc2);color:var(--ink);font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px}
+.pay{display:none}.pay.show{display:block}
+.gw{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.gw button{flex:1;min-width:100px}
+.note{font-size:13px;color:var(--mut)}
+.ok{color:var(--ok);font-weight:600}
+.pipe{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));margin-top:12px}.pr{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px;white-space:pre-wrap;margin:8px 0}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.chips span{font-size:12px;background:var(--line);border-radius:99px;padding:2px 10px}.sm{padding:7px 12px;font-size:13px}.pjs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+footer{padding:30px 0 40px;color:var(--mut);font-size:13px;border-top:1px solid var(--line);margin-top:20px}
+.two{display:grid;gap:14px;grid-template-columns:1fr 1fr}@media(max-width:700px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="w">
+<header><div class="logo">360<b>ai</b></div><nav><a href="#learn">Learn</a><a href="#coach">Prompt coach</a><a href="#studio">Studio</a><a href="#plans">Plans</a></nav></header>
+
+<div class="hero">
+<span class="badge">14-day programme</span>
+<h1>Go from AI-curious to AI-confident in 14 days.</h1>
+<p class="sub">Bite-sized daily lessons, hands-on practice with ChatGPT and Claude, streaks and quizzes, and a track built for your age and goals. Finish the 14 days or get your money back.</p>
+<p><button class="btn" onclick="go('learn')">Start free preview</button> <button class="btn g" onclick="go('plans')">See plans</button></p>
+</div>
+
+<section id="learn">
+<h2>1. Choose your track</h2>
+<p class="sub">Each track has its own examples, pace and projects. Adults get the deepest track, with work and business use cases.</p>
+<div class="row" id="tracks" style="margin-top:12px"></div>
+
+<h2 style="margin-top:28px">2. Your 14-day path</h2>
+<div class="stats"><div><b id="sDone">0/14</b>days done</div><div><b id="sStreak">0</b>day streak</div><div><b id="sXp">0</b>XP</div><div style="flex:1;min-width:160px"><div class="bar"><i id="pb"></i></div><span class="note" id="pt"></span></div></div>
+<div class="days" id="days"></div>
+<div class="card lesson" id="lesson"></div>
+</section>
+
+<section id="coach">
+<h2>Prompt coach</h2>
+<p class="sub">Practice writing prompts for ChatGPT or Claude. The coach scores your prompt instantly against the RTCF formula: Role, Task, Context, Format.</p>
+<div class="two" style="margin-top:12px">
+<div><textarea id="pr" rows="6" placeholder="Try: You are a career coach. Write a 150-word LinkedIn summary for a nurse moving into health tech. Use a friendly tone and give 3 bullet points."></textarea>
+<p><button class="btn" onclick="coach()">Score my prompt</button></p></div>
+<div class="card"><div style="font-size:30px;font-weight:800" id="cs">–</div><div id="cl" class="note">Write a prompt to get your score.</div></div>
+</div>
+</section>
+
+<section id="studio">
+<h2>Production Studio</h2>
+<p class="sub">One pipeline, five tools. Each does the job it is best at: Perplexity researches, ChatGPT drafts, Claude refines, Canva designs and Zapier automates delivery. Pick a project and get ready-to-use prompts for every stage.</p>
+<div class="pjs" id="pj"></div>
+<label class="note">Your topic</label>
+<input id="tp" value="AI skills for working adults" oninput="studio()">
+<div class="stats"><div><b id="sp">0/5</b>stages done</div><div style="flex:1;min-width:160px"><div class="bar"><i id="spb"></i></div></div></div>
+<div class="pipe" id="pipe"></div>
+<p class="note">Guided workflow: you run each step in the real tool with your own account. Live one-click connections need API keys and a secure backend.</p>
+</section>
+
+<section id="plans">
+<h2>Plans</h2>
+<p class="sub">Days 1–2 are free. Subscribe to unlock all 14 days, the prompt coach history and your certificate.</p>
+<div class="row" id="planRow" style="margin-top:12px"></div>
+
+<div class="card pay" id="pay" style="margin-top:14px">
+<h3 style="margin:0 0 4px">Checkout: <span id="pn"></span></h3>
+<div class="gw" id="gw"></div>
+<div class="two">
+<div><label class="note">Full name</label><input id="nm" placeholder="Your name" autocomplete="name"></div>
+<div><label class="note">Email</label><input id="em" type="email" placeholder="you@example.com" autocomplete="email"></div>
+</div>
+<p class="note" id="gwn"></p>
+<p><button class="btn" id="payBtn" onclick="pay()">Pay now</button> <button class="btn g" onclick="document.getElementById('pay').classList.remove('show')">Cancel</button></p>
+<p id="pm" class="ok"></p>
+<p class="note">Demo checkout: no card details are collected and no money moves. Connect your live Paystack, Flutterwave or Stripe keys on a secure server to take real payments.</p>
+</div>
+
+<div class="card" style="margin-top:14px"><b>The 360ai completion guarantee.</b> Do the daily task on each of the 14 days. If you still can't use ChatGPT and Claude confidently for your work or study, email us within 30 days for a full refund. Results depend on practice, so the guarantee is tied to completing the programme.</div>
+</section>
+
+<footer>360ai · Learn AI tools in 14 days · Not affiliated with OpenAI, Anthropic, Perplexity, Canva, Zapier, Coursiv or BBC Bitesize.</footer>
+</div>
+
+<script>
+const T={
+kids:{n:"Kids 8–12",e:"🧒",d:"Play, create and stay safe with AI.",L:[["Meet your AI helper","ChatGPT","Ask the chatbot to tell a joke about your favourite animal."],["Asking good questions","Claude","Ask the same question two ways and compare answers."],["Story builder","ChatGPT","Co-write a 5-sentence adventure story."],["Homework helper, not cheater","Claude","Ask AI to explain fractions like you're 8."],["Draw with words","ChatGPT","Describe a monster to make an image prompt."],["Fact or fiction?","Claude","Find one wrong answer an AI gave and fix it."],["Checkpoint: AI quiz show","Both","Make a 5-question quiz about space."],["Make a comic plot","ChatGPT","Plan a 4-panel comic."],["Learn a new word game","Claude","Build a spelling game with AI."],["Rules of safe AI","Both","Write 3 safety rules with a parent."],["Be a kind AI user","Claude","Spot what's okay to share and what isn't."],["Science helper","ChatGPT","Ask for a safe kitchen experiment."],["Teach the AI","Claude","Explain a hobby so the AI can quiz you."],["Show-off day","Both","Present your AI project to family."]]},
+teens:{n:"Teens 13–17",e:"🎧",d:"Study smarter, build projects, use AI honestly.",L:[["How chatbots think","ChatGPT & Claude","Compare both tools on one question."],["Prompt formula basics","ChatGPT","Rewrite a vague prompt using RTCF."],["Study plans in minutes","Claude","Build an exam revision timetable."],["Summarise notes","Claude","Turn a chapter into flashcards."],["Essay coach (not ghostwriter)","ChatGPT","Get feedback on your own paragraph."],["Spot AI mistakes","Both","Fact-check 3 claims."],["Checkpoint: study system","Both","Make a weekly AI study routine."],["Creative projects","ChatGPT","Draft a short film or song concept."],["Coding buddy","Claude","Build a tiny webpage with help."],["Ethics and school rules","Both","Write your own AI honesty code."],["Privacy and deepfakes","Both","List what never to paste into AI."],["Side-hustle ideas","ChatGPT","Plan a small online project."],["Personal portfolio","Claude","Write your first portfolio blurb."],["Capstone","Both","Ship one real project."]]},
+adults:{n:"Adults 18–49",e:"💼",d:"Career, business and productivity. Our flagship track.",L:[["How AI chatbots really work","ChatGPT & Claude","Create accounts and ask both the same real work question."],["The RTCF prompt formula","ChatGPT","Turn 3 vague requests into precise prompts."],["Emails and reports in half the time","Claude","Draft and refine a real email you need to send."],["Research and long documents","Claude","Upload a PDF and extract key points and risks."],["Thinking partner for decisions","ChatGPT","Run a pros, cons and risk review on one decision."],["Spreadsheets and data","ChatGPT","Ask AI to write formulas and explain a dataset."],["Checkpoint: your first AI workflow","Both","Chain 3 prompts into one repeatable workflow."],["Presentations and visuals","ChatGPT","Outline a 6-slide deck and design prompts."],["Learn any skill faster","Claude","Get a 30-day learning plan with daily drills."],["Automate repetitive tasks","Both","List 5 tasks and build templates for 2."],["Custom assistants and Projects","Both","Build a reusable assistant for your job."],["Accuracy, privacy and safe use","Both","Create your personal AI-use checklist."],["Career and business growth","Both","Build a CV rewrite, pitch or marketing plan."],["Capstone: your personal AI system","Both","Assemble your toolkit and earn your certificate."]]},
+seniors:{n:"50+ Confident Start",e:"🌿",d:"Gentle pace, large steps, practical daily use.",L:[["What AI is, in plain words","ChatGPT","Say hello and ask a simple question."],["Typing or speaking to AI","Claude","Ask a question by voice or keyboard."],["Everyday questions","ChatGPT","Ask about a recipe, health-info questions to verify with a doctor, or travel."],["Writing letters and messages","Claude","Draft a note to a family member."],["Understanding documents","Claude","Have a letter or bill explained simply."],["Spotting scams with AI","Both","Paste a suspicious message and ask for red flags."],["Checkpoint: your daily helper","Both","Pick 3 tasks you'll use AI for."],["Hobbies and learning","ChatGPT","Plan a garden, a trip or a new hobby."],["Family history and stories","Claude","Turn memories into a short story."],["Staying safe and private","Both","Learn what never to share."],["Checking answers","Both","Verify one AI answer elsewhere."],["Planning and reminders","ChatGPT","Build a weekly plan."],["Helping others","Claude","Teach a friend one AI trick."],["Celebration and next steps","Both","Review what you've learned."]]}
+};
+const Q=[["What does the R in RTCF stand for?",["Role","Result","Reply"],0],["Which makes a better prompt?",["Write something","Write a 100-word welcome email for a gym, warm tone"],1],["Should you trust every AI answer?",["Yes","No, verify important facts"],1],["What is safe to paste into a chatbot?",["Passwords","Public, non-sensitive text"],1],["Giving the AI a role helps because…",["It sets perspective and tone","It makes it faster"],0]];
+const P=[["Monthly","$12","/month",["All 14-day tracks","Quizzes, streaks, prompt coach","Cancel anytime"]],["Annual","$99","/year",["Everything in Monthly","Save 31%","Certificate and alumni library"],1],["Family","$24","/month",["Up to 4 learners","Mix age tracks","Parent dashboard"]]];
+const GW={Paystack:"Cards, bank transfer and USSD, local currency checkout.",Flutterwave:"Cards, mobile money and bank transfer across Africa.",Stripe:"International cards and wallets."};
+let S={track:"adults",day:1,done:[],xp:0,streak:0,last:"",sub:null,plan:null,gw:"Paystack"};
+try{const r=localStorage.getItem("360ai");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem("360ai",JSON.stringify(S))}catch(e){}};
+const $=i=>document.getElementById(i);
+function go(i){$(i).scrollIntoView()}
+function tracks(){$("tracks").innerHTML=Object.entries(T).map(([k,t])=>`<div class="card pick ${S.track==k?'on':''}" onclick="S.track='${k}';S.day=1;save();render()"><div style="font-size:28px">${t.e}</div><b>${t.n}</b>${k=='adults'?' <span class="badge">Flagship</span>':''}<p class="note" style="margin:6px 0 0">${t.d}</p></div>`).join("")}
+const key=()=>S.track;
+const dn=()=>S.done.filter(x=>x.startsWith(key()+":")).length;
+function days(){let h="";for(let i=1;i<=14;i++){const d=S.done.includes(key()+":"+i),lock=i>2&&!S.sub;h+=`<button class="d ${d?'done':''} ${S.day==i?'cur':''} ${lock&&!d?'lock':''}" onclick="S.day=${i};render()">${d?'✓':i}${lock&&!d?'':''}</button>`}$("days").innerHTML=h}
+function lesson(){const t=T[S.track],i=S.day,L=t.L[i-1];const locked=i>2&&!S.sub;
+if(locked){$("lesson").innerHTML=`<span class="tag">Day ${i} · locked</span><h3>${L[0]}</h3><p class="sub">Subscribe to unlock Days 3–14 of the ${t.n} track.</p><button class="btn" onclick="go('plans')">View plans</button>`;return}
+const q=Q[(i-1)%Q.length];const done=S.done.includes(key()+":"+i);
+$("lesson").innerHTML=`<span class="tag">Day ${i} of 14 · ${L[1]} · ~10 min</span><h3>${L[0]}</h3>
+<div class="step"><b>Learn (2 min).</b> A short, focused explanation of today's skill with one worked example, then you try it yourself.</div>
+<div class="step"><b>Do (6 min).</b> ${L[2]}</div>
+<div class="step"><b>Quick check (1 min).</b> ${q[0]}<div id="qz">${q[1].map((o,n)=>`<button class="opt" onclick="ans(this,${n},${q[2]})">${o}</button>`).join("")}</div></div>
+<p><button class="btn" ${done?'disabled':''} onclick="finish()">${done?'Completed ✓':'Mark day complete (+50 XP)'}</button></p>`}
+function ans(b,n,c){const all=b.parentNode.children;for(const x of all)x.onclick=null;b.classList.add(n==c?'r':'x');if(n!=c)all[c].classList.add('r');if(n==c){S.xp+=10;save();stats()}}
+function finish(){const k=key()+":"+S.day;if(S.done.includes(k))return;S.done.push(k);S.xp+=50;const td=new Date().toDateString();if(S.last!==td){const y=new Date(Date.now()-864e5).toDateString();S.streak=S.last===y?S.streak+1:1;S.last=td}if(S.day<14)S.day++;save();render()}
+function stats(){const n=dn();$("sDone").textContent=n+"/14";$("sStreak").textContent=S.streak;$("sXp").textContent=S.xp;$("pb").style.width=(n/14*100)+"%";$("pt").textContent=n==14?"Programme complete. Certificate unlocked.":(14-n)+" days to go"}
+function coach(){const p=$("pr").value.trim();if(!p){return}
+const c=[["Role (who the AI should be)",/\b(you are|act as|as a|as an)\b/i],["Task (a clear action)",/\b(write|draft|explain|summari[sz]e|create|list|plan|compare|review|generate|outline)\b/i],["Context (audience, goal, details)",/\b(for|audience|because|about|my|our|who|goal|so that)\b/i],["Format (length, tone, structure)",/\b(\d+\s*(words|bullet|points|steps|slides)|bullet|table|tone|short|friendly|formal|step-by-step|format)\b/i]];
+let s=0;const h=c.map(([l,r])=>{const y=r.test(p);if(y)s+=22;return `<div class="chk ${y?'y':''}">${y?'✓':'○'} ${l}</div>`}).join("");if(p.split(/\s+/).length>=18)s+=12;s=Math.min(100,s);
+$("cs").textContent=s+"/100";$("cl").innerHTML=h+`<p class="note">${s>=88?'Excellent. This is ready to send.':s>=55?'Good start. Add the missing parts above.':'Too vague. Add a role, a clear task, context and a format.'}</p>`;S.xp+=5;save();stats()}
+function plans(){$("planRow").innerHTML=P.map((p,i)=>`<div class="card"><b>${p[0]}</b> ${p[4]?'<span class="badge">Best value</span>':''}<div class="price">${p[1]}<small>${p[2]}</small></div><ul class="f">${p[3].map(x=>`<li>${x}</li>`).join("")}</ul>${S.sub==p[0]?'<p class="ok">Active ✓</p>':`<button class="btn" onclick="choose(${i})">Choose ${p[0]}</button>`}</div>`).join("")}
+function choose(i){S.plan=i;$("pn").textContent=P[i][0]+" ("+P[i][1]+P[i][2]+")";$("gw").innerHTML=Object.keys(GW).map(g=>`<button class="btn ${S.gw==g?'':'g'}" onclick="S.gw='${g}';choose(${i})">${g}</button>`).join("");$("gwn").textContent=GW[S.gw];$("pm").textContent="";$("pay").classList.add("show");$("pay").scrollIntoView()}
+function pay(){if(!$("nm").value.trim()||!/\S+@\S+\.\S+/.test($("em").value)){$("pm").style.color="var(--bad)";$("pm").textContent="Enter your name and a valid email.";return}
+$("payBtn").disabled=true;$("pm").style.color="";$("pm").textContent="Processing via "+S.gw+"…";
+setTimeout(()=>{S.sub=P[S.plan][0];save();$("pm").textContent="Payment confirmed (demo). Receipt sent to "+$("em").value+". All 14 days unlocked.";$("payBtn").disabled=false;render()},1200)}
+const PJ=[["Product launch campaign","launch campaign"],["Weekly newsletter","weekly newsletter"],["Mini-course lesson pack","mini-course lesson pack"]];
+const ST=[["Perplexity","Research","🔎","Finds current facts with cited sources, so the work rests on real evidence.",(t,d)=>`Research "${t}" for a ${d}. Give 5 key facts with sources, 3 audience pain points and 3 competitor angles. Cite every claim.`],
+["ChatGPT","Ideate and draft","💡","Turns research into headlines, a first draft and versions for each channel.",(t,d)=>`Using the research below, write a first draft of a ${d} on "${t}". Give 3 headline options plus short versions for LinkedIn, email and WhatsApp. Tone: friendly and clear.\n\n[paste Perplexity research]`],
+["Claude","Refine and verify","🧠","Reads long material carefully, checks the draft against the research, and polishes tone.",(t,d)=>`Act as a senior editor. Check this ${d} on "${t}" against the research: remove fluff, fix tone, and flag any claim I should verify. Return the final text and a checklist of changes.\n\n[paste draft and research]`],
+["Canva","Design","🎨","Turns the final copy into on-brand visuals and resizes them for every platform.",(t,d)=>`In Canva: open Magic Design, paste the final headline for "${t}", apply my Brand Kit, build a 1080x1080 post, then use Magic Resize for a story and a banner for this ${d}.`],
+["Zapier","Automate delivery","⚡","Connects the steps and publishes, logs and notifies without manual work.",(t,d)=>`Build a Zap for this ${d}: Trigger = new row marked Approved in Google Sheets, then post the Canva design and Claude caption to LinkedIn, send the email version to my list, and notify my team on Slack.`]];
+function studio(){S.studio=S.studio||{p:0,d:[]};const s=S.studio,t=$("tp").value||"your topic",d=PJ[s.p][1];
+$("pj").innerHTML=PJ.map((x,i)=>`<button class="btn sm ${s.p==i?'':'g'}" onclick="S.studio.p=${i};save();studio()">${x[0]}</button>`).join("");
+const n=ST.filter((_,i)=>s.d.includes(s.p+":"+i)).length;$("sp").textContent=n+"/5";$("spb").style.width=(n*20)+"%";
+$("pipe").innerHTML=ST.map((x,i)=>{const k=s.p+":"+i,y=s.d.includes(k);return `<div class="card"><span class="tag">Stage ${i+1} · ${x[1]}</span><h3 style="margin:8px 0 4px">${x[2]} ${x[0]}</h3><p class="note" style="margin:0">${x[3]}</p>${i==4?'<div class="chips"><span>Trigger</span><span>→ Post</span><span>→ Email</span><span>→ Notify</span></div>':''}<div class="pr" id="pp${i}">${x[4](t,d).replace(/</g,'&lt;')}</div><button class="btn g sm" onclick="cp(${i})">Copy prompt</button> <button class="btn sm" onclick="tg(${i})">${y?'Done ✓':'Mark done (+30 XP)'}</button></div>`}).join("")}
+function cp(i){const el=$("pp"+i);try{navigator.clipboard.writeText(el.textContent)}catch(e){const r=document.createRange();r.selectNodeContents(el);const g=getSelection();g.removeAllRanges();g.addRange(r)}}
+function tg(i){const s=S.studio,k=s.p+":"+i,x=s.d.indexOf(k);if(x<0){s.d.push(k);S.xp+=30}else s.d.splice(x,1);save();studio();stats()}
+function render(){tracks();days();lesson();stats();plans();studio()}
+render();
+</script>
+</body>
+</html>

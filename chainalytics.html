@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chainalytics OpenIR – Open cyber incident response platform</title>
+<meta name="claude:search" content="Chainalytics OpenIR is a demonstration open-source style cyber incident response platform for organisations and agencies. It shows a live threat radar and alert feed, an incident register with 72-hour legal clocks, indicator lookup, detection rules, a rule-based triage assistant and three subscription packages (Core, Professional, Enterprise) billed quarterly, half-yearly or yearly. Similar to a SOC or SOAR portal.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#f6f6f6;--card:#fff;--ink:#011425;--muted:#54595f;--line:#e5e5e5;--navy:#011425;--teal:#3E6CB4;--gold:#af997c;--red:#c62f3a;--amber:#d98a0b;--blue:#3E6CB4;--green:#0e8f6b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Poppins",sans-serif}
+h1,h2,h3{font-family:"Playfair Display",serif;margin:0;line-height:1.15}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+header{background:var(--navy);color:#fff;border-bottom:3px solid var(--gold)}
+header .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:16px 18px}
+.logo{display:block;width:min(100%,540px);height:auto}.brand small{display:block;margin-top:6px;color:#c4d6ff;font-size:14px}
+.pv{display:flex;align-items:center;gap:8px;font-size:13px;color:#d6dff5}
+.pv select{width:auto;background:#0f1d40;color:#fff;border-color:#2c4180}
+nav{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4}
+nav .wrap{display:flex;gap:2px;overflow-x:auto}
+nav button{border:0;background:none;color:var(--muted);font:700 14px "Poppins",sans-serif;padding:14px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav button[aria-selected="true"]{color:var(--ink);border-color:var(--teal)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{padding:20px 0 40px}
+.note{background:#f4efec;color:var(--ink);border:1px solid var(--gold);border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:14px}
+.os{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:color-mix(in srgb,var(--teal) 12%,var(--card));border:1px solid var(--teal);border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.kpi b{font:800 30px "Playfair Display",serif;display:block}.kpi span{color:var(--muted);font-size:13px}
+.g2{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-bottom:16px}
+.rad{display:grid;place-items:center}
+.rad svg{width:100%;max-width:290px}
+.sweep{transform-origin:100px 100px;animation:sw 5s linear infinite}
+@keyframes sw{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.sweep{animation:none}}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.sc{overflow-x:auto}
+tr.row{cursor:pointer}tr.row:hover,tr.sel{background:color-mix(in srgb,var(--teal) 12%,transparent)}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;color:#fff}
+.s1{background:var(--red)}.s2{background:var(--amber)}.s3{background:var(--blue)}.s4{background:var(--muted)}
+.clk{font-weight:700;font-variant-numeric:tabular-nums}.ok{color:var(--green)}.warn{color:var(--amber)}.bad{color:var(--red)}
+label{display:block;font-weight:700;font-size:13px;margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px 10px}
+textarea{min-height:110px;font:13px/1.5 ui-monospace,Menlo,monospace}
+.btn{border:0;background:var(--navy);color:#fff;font:700 14px "Poppins",sans-serif;padding:10px 16px;border-radius:9px;cursor:pointer}
+.btn.teal{background:var(--teal);color:#fff}.btn.gold{background:var(--gold);color:var(--ink)}.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:14px;font-weight:400}.chk input{width:18px;height:18px;margin-top:2px;flex:none}
+.ph{font:700 12px "Poppins",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--teal);margin:12px 0 2px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--green)}
+.lock{text-align:center;padding:22px 10px;color:var(--muted)}.lock b{display:block;color:var(--ink);margin-bottom:4px}
+.tag{font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;background:var(--line);color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:4px 0 14px}
+.seg button{border:0;background:var(--card);color:var(--ink);font:700 14px "Poppins",sans-serif;padding:10px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.tier{cursor:pointer;text-align:left;font:inherit;color:inherit}.tier[aria-pressed="true"]{border:2px solid var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 25%,transparent)}
+.tier .p{font:800 24px "Playfair Display",serif;margin:6px 0 2px}
+.sum td:last-child{text-align:right;font-variant-numeric:tabular-nums}.sum tr.t td{font-weight:800;font-size:17px;border-top:2px solid var(--gold)}
+.sv{color:var(--green);font-weight:700}
+.mx td:not(:first-child),.mx th:not(:first-child){text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:99px;display:none;z-index:9;max-width:90vw}
+footer{border-top:1px solid var(--line);padding:18px 0 34px;color:var(--muted);font-size:12px}
+@media (max-width:820px){.g2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="cgt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5BFFE0"/><stop offset="1" stop-color="#14B8FF"/></linearGradient>
+<linearGradient id="cgl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E8BFF"/><stop offset="1" stop-color="#2335FF"/></linearGradient>
+<linearGradient id="cgr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A4BFF"/><stop offset="1" stop-color="#C34BFF"/></linearGradient>
+<linearGradient id="cgc" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="230"><stop offset="0" stop-color="#5BFFE0"/><stop offset=".5" stop-color="#2D6BFF"/><stop offset="1" stop-color="#B04BFF"/></linearGradient>
+<linearGradient id="cgb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E8BFF"/><stop offset="1" stop-color="#9B4DFF"/></linearGradient>
+<linearGradient id="cgw" gradientUnits="userSpaceOnUse" x1="265" y1="0" x2="830" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#6cc6ff"/><stop offset="1" stop-color="#b47dff"/></linearGradient>
+<symbol id="mk" viewBox="0 0 260 260"><g stroke-linejoin="round"><path d="M216.6 80 L130 30 L43.4 80 L43.4 180 L130 230 L216.6 180" fill="none" stroke="url(#cgc)" stroke-width="26"/><circle cx="216.6" cy="80" r="17" fill="#5BFFE0"/><circle cx="216.6" cy="80" r="6" fill="#fff"/><circle cx="216.6" cy="180" r="17" fill="#B04BFF"/><circle cx="216.6" cy="180" r="6" fill="#fff"/><path d="M130 94 L161.2 112 L161.2 148 L130 166 L98.8 148 L98.8 112 Z" fill="url(#cgb)" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><path d="M161 130 H206" stroke="#2D6BFF" stroke-width="6" stroke-linecap="round"/><circle cx="224" cy="130" r="11" fill="#14B8FF" stroke="#fff" stroke-width="3"/></g></symbol></defs></svg>
+<header><div class="wrap"><div class="brand"><svg class="logo" viewBox="40 30 800 200" role="img" aria-label="Chainalytics Ledger Technologies"><use href="#mk" width="260" height="260"/><text x="265" y="132" font-family="Montserrat,'Segoe UI',Helvetica,Arial,sans-serif" font-weight="800" font-size="62" textLength="565" lengthAdjust="spacing" fill="url(#cgw)">CHAINALYTICS</text><text x="267" y="184" font-family="Montserrat,'Segoe UI',Helvetica,Arial,sans-serif" font-weight="600" font-size="23" textLength="560" lengthAdjust="spacing" fill="#c9dbff">LEDGER TECHNOLOGIES</text><g><rect x="267" y="206" width="12" height="12" rx="2" fill="#14B8FF"/><rect x="287" y="206" width="12" height="12" rx="2" fill="#2D6BFF"/><rect x="307" y="206" width="12" height="12" rx="2" fill="#9B4DFF"/><path d="M279 212 h8 M299 212 h8" stroke="#c9dbff" stroke-width="2"/></g></svg><small><b style="color:#fff">OpenIR</b> &middot; open cyber incident response platform for organisations and agencies</small></div>
+<div class="pv"><label for="pvs" style="margin:0;font-weight:500">Preview package</label><select id="pvs"><option value="core">Shield Core</option><option value="pro">Shield Professional</option><option value="ent">Shield Enterprise</option></select></div></div></header>
+<nav><div class="wrap" role="tablist" id="tabs"><button role="tab" data-t="dash" aria-selected="true">Dashboard</button><button role="tab" data-t="inc" aria-selected="false">Incidents</button><button role="tab" data-t="hunt" aria-selected="false">Threat tools</button><button role="tab" data-t="pkg" aria-selected="false">Packages and subscribe</button></div></nav>
+<main class="wrap">
+<div class="note">Demonstration with simulated alerts and sample data. Indicators use documentation-only addresses. Nothing here connects to a live network. Prices are illustrative.</div>
+
+<section id="dash">
+<div class="os"><b>Open-source core.</b> The incident register, playbooks and legal clocks are built to be released as open source under a licence to be chosen by Chainalytics. Paid packages add threat tools, managed services and support.</div>
+<div class="kpis" id="kpis"></div>
+<div class="g2">
+<div class="card"><h3 style="margin-bottom:8px">Live alert feed <span class="tag">simulated</span></h3><div class="sc"><table><tbody id="feed"></tbody></table></div></div>
+<div class="card rad"><h3 style="margin-bottom:6px;justify-self:start">Threat radar</h3>
+<svg viewBox="0 0 200 200" role="img" aria-label="Radar showing recent alerts"><circle cx="100" cy="100" r="95" fill="none" stroke="var(--line)"/><circle cx="100" cy="100" r="63" fill="none" stroke="var(--line)"/><circle cx="100" cy="100" r="31" fill="none" stroke="var(--line)"/><path d="M5 100H195M100 5V195" stroke="var(--line)"/>
+<g class="sweep"><path d="M100 100 L100 5 A95 95 0 0 1 167 33 Z" fill="var(--teal)" opacity=".28"/></g><g id="blips"></g></svg></div>
+</div>
+</section>
+
+<section id="inc" hidden>
+<div class="g2">
+<div>
+<div class="card sc"><h3 style="margin-bottom:8px">Incident register</h3><table><thead><tr><th>ID</th><th>Incident</th><th>Sev</th><th>Status</th><th>s.21 clock</th><th>NDPA clock</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="card" style="margin-top:16px"><h3>Log an incident</h3>
+<label for="n_t">Title</label><input id="n_t" type="text" maxlength="90" placeholder="e.g. Unusual bulk export from an API">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label for="n_s">Severity</label><select id="n_s"><option value="1">SEV1 Critical</option><option value="2" selected>SEV2 High</option><option value="3">SEV3 Medium</option><option value="4">SEV4 Low</option></select></div>
+<div><label for="n_y">Type</label><select id="n_y"><option>Web/API exposure</option><option>Ransomware</option><option>Credential compromise</option><option>Denial of service</option><option>Vendor incident</option><option>Researcher disclosure</option></select></div></div>
+<label for="n_d">Detected at</label><input id="n_d" type="datetime-local">
+<label class="chk"><input id="n_p" type="checkbox"> Personal data may be involved</label>
+<p style="margin:12px 0 0"><button class="btn teal" id="add" type="button">Add incident</button> <span id="err" class="bad" role="alert"></span></p></div>
+</div>
+<div class="card" id="det"></div>
+</div>
+</section>
+
+<section id="hunt" hidden>
+<div class="g2">
+<div class="card"><h3 style="margin-bottom:6px">Indicator lookup <span class="tag">Professional</span></h3><div id="ioc"></div></div>
+<div class="card"><h3 style="margin-bottom:6px">Detection rules <span class="tag">Professional</span></h3><div id="rules"></div></div>
+</div>
+<div class="card"><h3 style="margin-bottom:6px">Alert triage assistant <span class="tag">Enterprise</span></h3><div id="tri"></div></div>
+</section>
+
+<section id="pkg" hidden>
+<h2 style="margin-bottom:6px">Choose the package that matches your tools</h2>
+<p style="color:var(--muted);margin:0 0 12px">Organisations and agencies pick a package, then pay quarterly, half-yearly or yearly.</p>
+<div class="seg" id="bill"><button data-b="3">Quarterly</button><button data-b="6">Half-yearly (5% off)</button><button data-b="12">Yearly (10% off)</button></div>
+<div class="tiers" id="tiers"></div>
+<div class="card sc" style="margin-top:16px"><h3 style="margin-bottom:8px">What each package includes</h3><table class="mx"><thead><tr><th>Tool or service</th><th>Core</th><th>Professional</th><th>Enterprise</th></tr></thead><tbody id="mx"></tbody></table></div>
+<div class="g2" style="margin-top:16px">
+<div class="card"><h3>Subscribe</h3>
+<label for="o_n">Organisation name</label><input id="o_n" type="text" maxlength="80">
+<label for="o_t">Organisation type</label><select id="o_t"><option>Government agency</option><option>Private company</option><option>Financial institution</option><option>Telecoms or technology provider</option><option>Non-profit</option></select>
+<label for="o_e">Contact email</label><input id="o_e" type="text" inputmode="email" maxlength="80">
+<p style="margin:12px 0 0"><button class="btn gold" id="sub" type="button">Request subscription</button> <span id="serr" class="bad" role="alert"></span></p><p id="ok" class="sv" style="margin:10px 0 0"></p></div>
+<div class="card"><h3 style="margin-bottom:6px">Quote</h3><table class="sum"><tbody id="sum"></tbody></table></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><svg width="30" height="30" viewBox="0 0 260 260" style="vertical-align:middle;margin-right:8px" aria-hidden="true"><use href="#mk"/></svg>Chainalytics OpenIR is a product of Chainalytics Ledger Technologies, registered under the laws of the Federal Republic of Nigeria. All rights reserved. Statutory references in the platform are a working summary and must be confirmed by counsel.</div></footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},H=3600000;
+var PH=[["Prepare",["Mandate, roles and on-call rota confirmed","Logging and out-of-band comms available"]],["Detect and analyse",["Alert validated and case opened","Scope set: systems, accounts, data, APIs, vendors","Severity set and legal clocks started","Evidence preserved before changes"]],["Contain",["Affected systems isolated","Accounts, tokens and API keys revoked"]],["Eradicate",["Persistence and rogue accounts removed","Root cause patched; secrets rotated"]],["Recover",["Rebuilt from known-good; data verified","Staged return with extra monitoring"]],["Learn",["Post-incident review scheduled","Indicators shared under TLP; playbooks updated"]]];
+var NI=PH.reduce(function(a,p){return a+p[1].length},0);
+var LV={core:0,pro:1,ent:2},PL=[{k:"core",n:"Shield Core",q:2.5e6,d:"Open-source core for organisations starting out"},{k:"pro",n:"Shield Professional",q:9e6,d:"Adds threat intelligence and detection engineering"},{k:"ent",n:"Shield Enterprise",q:28e6,d:"Adds assisted triage and a managed response team"}];
+var MX=[["Incident register and 72-hour legal clocks","\u2713","\u2713","\u2713"],["Playbook library and report drafts","\u2713","\u2713","\u2713"],["Live alert feed and threat radar","\u2713","\u2713","\u2713"],["Indicator lookup (threat intelligence)","\u2014","\u2713","\u2713"],["Detection rules library (Sigma-style)","\u2014","\u2713","\u2713"],["Alert triage assistant (ATT&CK mapped)","\u2014","\u2014","\u2713"],["Open-source connectors: MISP, Wazuh, Velociraptor, Shuffle","\u2014","MISP, Wazuh","All four"],["Tabletop exercises","\u2014","2 a year","4 a year"],["24x7 on-call responders","\u2014","\u2014","\u2713"],["Forensic hours","\u2014","\u2014","40 a year"],["Support","Community","Business hours","24x7"]];
+var DS={3:0,6:.05,12:.1},LB={3:"Quarterly",6:"Half-yearly",12:"Yearly"};
+var FT=[["Repeated failed logins on VPN gateway",3,"T1110"],["Bulk export from a public API",1,"T1567"],["Encoded PowerShell on a finance workstation",2,"T1059"],["Beacon to a known command-and-control domain",2,"T1071"],["Admin login from a new country",3,"T1078"],["Mass file renaming on a file server",1,"T1486"],["Scan of an exposed test portal",4,"T1190"],["Phishing link clicked by staff member",3,"T1566"]];
+var IOC={"203.0.113.50":"Command-and-control server (sample)","198.51.100.23":"Credential-stuffing source (sample)","bad-update.example":"Malware delivery domain (sample)","payroll-login.example":"Phishing domain (sample)","44d88612fea8a8f36de82e1278abb02f":"Ransomware dropper hash (sample)"};
+var RL=[["Brute-force against remote access","Credential Access","T1110","Authentication logs"],["Encoded command in PowerShell","Execution","T1059","Endpoint process logs"],["Bulk data download from API","Exfiltration","T1567","API gateway logs"],["Mass file rename or encryption","Impact","T1486","File server audit"],["Login from unusual location","Initial Access","T1078","Identity provider"],["Outbound traffic to flagged domain","Command and Control","T1071","DNS and proxy logs"]];
+var TR=[[/ransom|encrypt|\.locked|rename/i,"T1486 Data Encrypted for Impact",1,"Ransomware"],[/powershell|-enc|cmd\.exe|script/i,"T1059 Command and Scripting Interpreter",2,"Credential compromise"],[/failed login|brute|password spray|invalid password/i,"T1110 Brute Force",3,"Credential compromise"],[/export|download|exfil|upload|bulk/i,"T1567 Exfiltration Over Web Service",2,"Web/API exposure"],[/new country|impossible travel|admin login|mfa/i,"T1078 Valid Accounts",3,"Credential compromise"],[/public|exposed|endpoint|api|sql|portal/i,"T1190 Exploit Public-Facing Application",3,"Web/API exposure"],[/flood|ddos|requests per second|syn/i,"T1498 Network Denial of Service",2,"Denial of service"]];
+var S={plan:"pro",pv:"pro",bill:3,inc:null,sel:null,rules:{},org:null,ref:null};
+try{var rw=localStorage.getItem("oir_v1");if(rw){var o=JSON.parse(rw);if(o&&o.inc)S=o}}catch(e){}
+var now=Date.now(),FD=[];
+if(!S.inc){S.inc=[{id:"INC-001",t:"Unusual bulk export from a public API (sample)",s:1,y:"Web/API exposure",d:now-20*H,p:true,st:"Open",done:{}},{id:"INC-002",t:"Phishing led to one staff credential reset (sample)",s:3,y:"Credential compromise",d:now-50*H,p:false,st:"Contained",done:{}}];S.sel="INC-001"}
+function sv(){try{localStorage.setItem("oir_v1",JSON.stringify(S))}catch(e){}}
+function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.k);toast.k=setTimeout(function(){e.style.display="none"},2600)}
+function N(v){return "\u20A6"+Math.round(v).toLocaleString("en-NG")}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function lv(){return LV[S.pv]}
+function fd(t){return new Date(t).toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"})}
+function clock(i,on){if(!on)return '<span style="color:var(--muted)">n/a</span>';if(i.st==="Closed"||i.st==="Recovered")return '<span class="clk ok">Reported</span>';var l=i.d+72*H-Date.now(),a=Math.abs(l),h=Math.floor(a/H),m=Math.floor(a%H/60000),c=l<0?"bad":l<12*H?"warn":"ok";return '<span class="clk '+c+'">'+(l<0?"OVERDUE "+h+"h "+m+"m":h+"h "+m+"m left")+'</span>'}
+function pct(i){var c=0;for(var k in i.done)if(i.done[k])c++;return Math.round(c/NI*100)}
+function lock(min,name,html){if(lv()>=min)return html;return '<div class="lock"><b>\uD83D\uDD12 Included in '+PL[min].n+'</b>Switch the preview package above, or see Packages and subscribe to unlock '+name+'.</div>'}
+function nf(){var id="F"+Math.random().toString(36).slice(2,7),t=FT[Math.floor(Math.random()*FT.length)];FD.unshift({id:id,t:t[0],s:t[1],a:t[2],ts:Date.now(),an:Math.random()*360,r:25+Math.random()*65});if(FD.length>7)FD.pop()}
+for(var q=0;q<5;q++){nf();FD[0].ts-=q*420000}
+function feed(){$("feed").innerHTML=FD.map(function(f){return '<tr><td><span class="pill s'+f.s+'">SEV'+f.s+'</span></td><td>'+esc(f.t)+'<br><small style="color:var(--muted)">'+f.a+' \u2022 '+new Date(f.ts).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})+'</small></td><td><button class="btn ghost" style="padding:6px 10px" data-f="'+f.id+'" type="button">Open case</button></td></tr>'}).join("");
+$("blips").innerHTML=FD.map(function(f){var x=100+f.r*Math.cos(f.an*Math.PI/180),y=100+f.r*Math.sin(f.an*Math.PI/180);return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="4" fill="'+(f.s<=2?"var(--red)":f.s===3?"var(--amber)":"var(--teal)")+'"/>'}).join("")}
+function kp(){var op=S.inc.filter(function(i){return i.st==="Open"||i.st==="Contained"}),od=0,sn=0;op.forEach(function(i){var l=i.d+72*H-Date.now();if(l<0)od++;else if(l<24*H)sn++});var hi=FD.filter(function(f){return f.s<=2}).length;var rl=RL.filter(function(r,i){return S.rules[i]!==false}).length;
+$("kpis").innerHTML=[[op.length,"Open incidents"],[sn+od,"Legal clocks due or overdue"],[hi,"High alerts in feed"],[lv()>=1?rl:"\uD83D\uDD12","Active detection rules"],[PL[lv()].n.replace("Shield ",""),"Package in preview"]].map(function(x){return '<div class="card kpi"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join("")}
+function rows(){$("rows").innerHTML=S.inc.map(function(i){return '<tr class="row'+(i.id===S.sel?' sel':'')+'" data-id="'+i.id+'" tabindex="0"><td>'+esc(i.id)+'</td><td>'+esc(i.t)+'<br><small style="color:var(--muted)">'+esc(i.y)+'</small></td><td><span class="pill s'+i.s+'">SEV'+i.s+'</span></td><td>'+i.st+'</td><td>'+clock(i,true)+'</td><td>'+clock(i,i.p)+'</td></tr>'}).join("")}
+function rep(i,k){var dl=fd(i.d+72*H);if(k==="c")return "REPORT TO SECTORAL CERT/SOC AND ngCERT (Cybercrimes Act s.21)\nTLP: AMBER\nCase: "+i.id+"\nDetected: "+fd(i.d)+" (72-hour deadline "+dl+")\nSeverity: SEV"+i.s+"  Type: "+i.y+"\nSummary: "+i.t+"\nPersonal data: "+(i.p?"Yes, under assessment":"No")+"\nStatus: "+i.st+"\nIndicators: [ADD]\nImpact: [ADD]\nActions taken: [ADD]\nContact: [NAME, PHONE, EMAIL]";return "PERSONAL DATA BREACH NOTICE TO THE NDPC (NDPA s.40)\nCase: "+i.id+"\nAware: "+fd(i.d)+" (72-hour deadline "+dl+")\nNature: "+i.t+"\nCategories and approximate numbers: [ADD]\nLikely consequences: [ADD]\nMeasures taken: [ADD]\nIndividuals informed: [Yes/No, date]\nDPO contact: [NAME, PHONE, EMAIL]"}
+function cur(){return S.inc.filter(function(x){return x.id===S.sel})[0]}
+function det(){var i=cur(),d=$("det");if(!i){d.innerHTML='<p style="color:var(--muted)">Select an incident.</p>';return}var h='<h3>'+esc(i.id)+' <span class="pill s'+i.s+'">SEV'+i.s+'</span></h3><p style="margin:4px 0">'+esc(i.t)+'</p><small style="color:var(--muted)">Detected '+fd(i.d)+'</small><label for="st">Status</label><select id="st">'+["Open","Contained","Recovered","Closed"].map(function(x){return '<option'+(x===i.st?' selected':'')+'>'+x+'</option>'}).join("")+'</select><div class="bar"><i style="width:'+pct(i)+'%"></i></div><small>'+pct(i)+'% of playbook complete</small>';
+PH.forEach(function(p,a){h+='<div class="ph">'+p[0]+'</div>';p[1].forEach(function(t,b){var k=a+"-"+b;h+='<label class="chk"><input type="checkbox" data-k="'+k+'"'+(i.done[k]?' checked':'')+'><span>'+t+'</span></label>'})});
+h+='<p style="margin:14px 0 6px"><button class="btn" data-r="c" type="button">Draft CERT report</button> <button class="btn ghost" data-r="n" type="button"'+(i.p?'':' disabled')+'>Draft NDPC notice</button></p><textarea id="rt" readonly hidden></textarea>';d.innerHTML=h}
+function hunt(){$("ioc").innerHTML=lock(1,"indicator lookup",'<label for="iv" style="margin-top:0">IP address, domain or file hash</label><input id="iv" type="text" placeholder="try 203.0.113.50"><p style="margin:10px 0"><button class="btn teal" id="ig" type="button">Check indicator</button></p><div id="ir" aria-live="polite"></div><small style="color:var(--muted)">Checks a small sample list. Live feeds such as MISP connect in the paid packages.</small>');
+$("rules").innerHTML=lock(1,"the detection rules library",RL.map(function(r,i){return '<label class="chk"><input type="checkbox" data-ru="'+i+'"'+(S.rules[i]!==false?' checked':'')+'><span><b>'+r[0]+'</b><br><small style="color:var(--muted)">'+r[1]+' \u2022 '+r[2]+' \u2022 '+r[3]+'</small></span></label>'}).join(""));
+$("tri").innerHTML=lock(2,"the alert triage assistant",'<label for="ta" style="margin-top:0">Paste an alert or log line</label><textarea id="ta" placeholder="e.g. Encoded PowerShell launched on finance workstation, then bulk download from payroll API"></textarea><p style="margin:10px 0"><button class="btn teal" id="tg" type="button">Triage alert</button></p><div id="tr" aria-live="polite"></div><small style="color:var(--muted)">Demo: keyword rules mapped to MITRE ATT&amp;CK. The managed version can call a language model and your own telemetry.</small>')}
+function fill(){kp();feed();rows();det();hunt()}
+function pk(){var A=S.bill;$("bill").querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.b===A)});
+$("tiers").innerHTML=PL.map(function(p){var v=p.q*A/3*(1-DS[A]);return '<button class="card tier" data-p="'+p.k+'" aria-pressed="'+(p.k===S.pv)+'"><h3>'+p.n+'</h3><div class="p">'+N(v)+'</div><small style="color:var(--muted)">per '+LB[A].toLowerCase()+' invoice, before VAT</small><p style="margin:8px 0 0;font-size:14px">'+p.d+'</p></button>'}).join("");
+$("mx").innerHTML=MX.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>'}).join("");
+var p=PL[lv()],g=p.q*A/3,off=g*DS[A],sub=g-off,vat=sub*.075,yr=p.q*4,an=sub*12/A;
+$("sum").innerHTML='<tr><td>'+p.n+' ('+A+' months)</td><td>'+N(g)+'</td></tr>'+(off?'<tr><td class="sv">Term discount</td><td class="sv">-'+N(off)+'</td></tr>':'')+'<tr><td>Subtotal</td><td>'+N(sub)+'</td></tr><tr><td>VAT (7.5%)</td><td>'+N(vat)+'</td></tr><tr class="t"><td>Per '+LB[A].toLowerCase()+' invoice</td><td>'+N(sub+vat)+'</td></tr>'+(yr>an?'<tr><td class="sv" colspan="2">Saves '+N(yr-an)+' a year before VAT versus quarterly</td></tr>':'');
+$("ok").textContent=S.ref?"Request "+S.ref+" recorded for "+S.org+" ("+p.n+", "+LB[S.bill].toLowerCase()+"). A Chainalytics consultant will contact you. No payment was taken in this demo.":""}
+$("pvs").value=S.pv;
+$("pvs").onchange=function(){S.pv=this.value;sv();fill();pk()};
+$("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;document.querySelectorAll("#tabs button").forEach(function(x){x.setAttribute("aria-selected",x===b)});["dash","inc","hunt","pkg"].forEach(function(t){$(t).hidden=t!==b.dataset.t})});
+$("feed").addEventListener("click",function(e){var b=e.target.closest("[data-f]");if(!b)return;var f=FD.filter(function(x){return x.id===b.dataset.f})[0];if(!f)return;var id="INC-"+("00"+(S.inc.length+1)).slice(-3);S.inc.unshift({id:id,t:f.t+" ("+f.a+")",s:f.s,y:f.a==="T1486"?"Ransomware":f.a==="T1110"||f.a==="T1078"||f.a==="T1566"?"Credential compromise":"Web/API exposure",d:f.ts,p:false,st:"Open",done:{}});S.sel=id;sv();fill();toast(id+" opened. Legal clock started.")});
+function pick(e){var r=e.target.closest("tr");if(r&&r.dataset.id){S.sel=r.dataset.id;sv();rows();det()}}
+$("rows").addEventListener("click",pick);$("rows").addEventListener("keydown",function(e){if(e.key==="Enter")pick(e)});
+$("det").addEventListener("change",function(e){var i=cur();if(!i)return;if(e.target.id==="st")i.st=e.target.value;else if(e.target.dataset.k)i.done[e.target.dataset.k]=e.target.checked;sv();fill()});
+$("det").addEventListener("click",function(e){var b=e.target.closest("[data-r]");if(!b)return;var t=$("rt");t.hidden=false;t.value=rep(cur(),b.dataset.r);t.select()});
+$("hunt").addEventListener("click",function(e){var id=e.target.id;if(id==="ig"){var v=$("iv").value.trim().toLowerCase(),r=IOC[v];$("ir").innerHTML=!v?'':r?'<p class="bad"><b>Match:</b> '+esc(r)+'. Treat as hostile and block.</p>':'<p class="ok"><b>No match</b> in the sample list. This is not proof the indicator is safe.</p>'}
+if(id==="tg"){var t=$("ta").value;if(!t.trim()){$("tr").innerHTML='<p class="bad">Paste an alert first.</p>';return}var m=[],sev=4,ty="",best=9;TR.forEach(function(x){if(x[0].test(t)){m.push(x[1]);if(x[2]<best){best=x[2];ty=x[3]}}});if(m.length){sev=best;if(m.length>=3&&sev>1)sev--}$("tr").innerHTML=m.length?'<p><span class="pill s'+sev+'">Suggested SEV'+sev+'</span> Type: <b>'+ty+'</b></p><p style="margin:6px 0"><b>ATT&amp;CK:</b> '+m.map(esc).join("; ")+'</p><p style="margin:0"><b>Next:</b> open a case, start the 72-hour clock and follow the '+ty+' playbook.</p>':'<p><span class="pill s4">SEV4</span> No known pattern matched. Log it and keep watching.</p>'}});
+$("hunt").addEventListener("change",function(e){var k=e.target.dataset.ru;if(k===undefined)return;S.rules[k]=e.target.checked;sv();kp()});
+$("bill").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;S.bill=+b.dataset.b;sv();pk()});
+$("tiers").addEventListener("click",function(e){var b=e.target.closest("[data-p]");if(!b)return;S.pv=b.dataset.p;$("pvs").value=S.pv;sv();fill();pk()});
+$("sub").onclick=function(){var n=$("o_n").value.trim(),m=$("o_e").value.trim(),er=$("serr");if(!n){er.textContent="Enter your organisation name.";return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){er.textContent="Enter a valid email address.";return}er.textContent="";S.org=n;S.plan=S.pv;S.ref="OIR-"+Math.random().toString(36).slice(2,8).toUpperCase();sv();pk();toast("Subscription request recorded")};
+function dl(ms){return new Date(ms-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16)}
+$("n_d").value=dl(Date.now());
+$("add").onclick=function(){var t=$("n_t").value.trim(),dv=$("n_d").value;if(!t){$("err").textContent="Enter a title.";return}if(!dv){$("err").textContent="Enter the detection time.";return}$("err").textContent="";var id="INC-"+("00"+(S.inc.length+1)).slice(-3);S.inc.unshift({id:id,t:t,s:+$("n_s").value,y:$("n_y").value,d:new Date(dv).getTime(),p:$("n_p").checked,st:"Open",done:{}});S.sel=id;sv();$("n_t").value="";fill();toast(id+" logged. Legal clocks started.")};
+fill();pk();
+setInterval(function(){nf();feed();kp()},7000);setInterval(rows,60000);
+})();
+</script>
+</body>
+</html>

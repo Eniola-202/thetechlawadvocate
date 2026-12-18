@@ -73,19 +73,23 @@
 
         /* PARTNERS SECTION */
 
+        .clients-section {
+            padding: 0;
+        }
+
         .partners-section {
             background: #f3f5f8;
-            padding: 55px 5.7% 65px;
+            padding: 36px 5.7% 44px;
         }
 
         .section-heading {
-            margin-bottom: 42px;
+            margin-bottom: 24px;
             text-align: center;
         }
 
         .section-heading h1 {
             font-family: Georgia, 'Times New Roman', serif;
-            font-size: 52px;
+            font-size: 42px;
             color: #10294b;
             line-height: 1.2;
             margin-bottom: 12px;
@@ -93,7 +97,7 @@
 
         .section-heading p {
             color: #536783;
-            font-size: 17px;
+            font-size: 15px;
             max-width: 590px;
             line-height: 1.65;
             margin-left: auto;
@@ -104,14 +108,14 @@
 
         .partners-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
         }
 
         .partner-card {
             background: #ffffff;
             border: 1px solid #e1e6ee;
-            border-radius: 17px;
+            border-radius: 14px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
@@ -120,12 +124,13 @@
         /* LOGO AREAS */
 
         .partner-logo {
-            height: 288px;
+            height: 160px;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 30px;
-            gap: 22px;
+            padding: 16px;
+            gap: 8px;
         }
 
         .emerging-logo {
@@ -144,16 +149,17 @@
 
         .logo-text h2 {
             font-family: Georgia, 'Times New Roman', serif;
-            font-size: 29px;
-            line-height: 1.3;
-            white-space: nowrap;
+            font-size: 19px;
+            line-height: 1.2;
+            text-align: center;
         }
 
         .logo-text span {
             display: block;
-            font-size: 10px;
-            letter-spacing: 2px;
-            margin-top: 7px;
+            font-size: 8px;
+            letter-spacing: 1.4px;
+            margin-top: 5px;
+            text-align: center;
             color: #b8c5dc;
         }
 
@@ -164,18 +170,18 @@
         /* EMERGING TECH GLOBAL SVG MARK */
 
         .emerging-logo .partner-mark {
-            width: 82px;
-            height: 82px;
-            min-width: 82px;
+            width: 54px;
+            height: 54px;
+            min-width: 54px;
             flex: none;
         }
 
         /* HARRISON & MORRISON SHIELD */
 
         .shield-logo {
-            width: 68px;
-            height: 82px;
-            min-width: 68px;
+            width: 46px;
+            height: 56px;
+            min-width: 46px;
             background: #10294b;
             color: #ffffff;
             clip-path: polygon(50% 0, 100% 16%, 100% 55%,
@@ -198,7 +204,7 @@
         /* CARD CONTENT */
 
         .partner-content {
-            padding: 26px 28px 28px;
+            padding: 16px 17px 17px;
             flex: 1;
             display: flex;
             flex-direction: column;
@@ -207,42 +213,65 @@
 
         .partner-content h2 {
             font-family: Georgia, 'Times New Roman', serif;
-            font-size: 25px;
+            font-size: 19px;
             color: #10294b;
-            margin-bottom: 16px;
+            margin-bottom: 8px;
         }
 
         .partner-content p {
-            font-size: 14px;
+            font-size: 12px;
             color: #536783;
-            line-height: 1.7;
+            line-height: 1.55;
             margin-bottom: 12px;
-        }
-
-        .partner-content ul {
-            padding-left: 19px;
-            margin-bottom: 22px;
-            color: #142b4c;
-            font-size: 14px;
-            line-height: 1.65;
-        }
-
-        .partner-content ul li p {
-            margin: 0;
         }
 
         /* ACTION BUTTONS */
 
         .partner-btn {
-            display: inline-block;
+            display: block;
+            width: 100%;
             background: #10294b;
             color: #ffffff;
-            padding: 14px 24px;
+            padding: 10px 12px;
             border-radius: 7px;
-            font-size: 14px;
+            font-size: 12px;
             font-weight: bold;
+            line-height: 1.4;
             margin-top: auto;
+            text-align: center;
             transition: background 0.3s, transform 0.3s;
+        }
+
+        .ai-partner-logo {
+            background: #f3f5f8;
+            color: #142b4c;
+        }
+
+        .ai-partner-wordmark {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 35px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1;
+        }
+
+        .ai-partner-wordmark b {
+            color: #0f766e;
+        }
+
+        .ai-partner-logo small {
+            color: #536783;
+            font-size: 10px;
+        }
+
+        .chainalytics-logo-bg {
+            background: #0b1530;
+        }
+
+        .chainalytics-logo {
+            display: block;
+            width: min(100%, 250px);
+            height: auto;
         }
 
         .partner-btn:hover {
@@ -299,36 +328,37 @@
 
         /* RESPONSIVE DESIGN */
 
-        @media (max-width: 900px) {
+        @media (max-width: 1024px) {
             .partners-grid {
-                gap: 18px;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 16px;
             }
 
             .partner-logo {
-                height: 230px;
-                padding: 20px;
-                gap: 14px;
+                height: 150px;
+                padding: 14px;
+                gap: 8px;
             }
 
             .logo-text h2 {
-                font-size: 22px;
+                font-size: 18px;
                 white-space: normal;
             }
 
             .emerging-logo .partner-mark {
-                width: 65px;
-                height: 65px;
-                min-width: 65px;
+                width: 52px;
+                height: 52px;
+                min-width: 52px;
             }
 
             .shield-logo {
-                width: 58px;
-                height: 72px;
-                min-width: 58px;
+                width: 44px;
+                height: 54px;
+                min-width: 44px;
             }
 
             .partner-content {
-                padding: 23px 20px;
+                padding: 15px 16px 16px;
             }
         }
 
@@ -372,20 +402,15 @@
             }
 
             .partners-grid {
-                grid-template-columns: 1fr;
-                gap: 24px;
+                gap: 14px;
             }
 
             .partner-logo {
-                height: 220px;
+                height: 140px;
             }
 
             .logo-text h2 {
-                font-size: 24px;
-            }
-
-            .partner-content h2 {
-                font-size: 23px;
+                font-size: 18px;
             }
 
             .partnership-cta {
@@ -394,6 +419,18 @@
 
             .partnership-cta h2 {
                 font-size: 25px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .partners-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .partner-card {
+                max-width: 440px;
+                width: 100%;
+                margin: 0 auto;
             }
         }
 
@@ -495,8 +532,7 @@
                       <li><a href="page-team-details.html">Attorney Details</a></li>
                     </ul>
                   </li>
-                                    <li> <a href="market-place.html">Marketplace</a>
-
+                    <li> <a href="market-place.html">Marketplace</a>
                   <li><a href="page-case.html">Case Study</a></li>
                    <li><a href="page-testimonial.html">Testimonial</a></li>
                   
@@ -522,7 +558,7 @@
           <!-- Btn Box -->
           <div class="btn-box ml-70 me-5 call-btn"> 
             <!-- Info Btn --> 
-            <a href="tel:+234 708 443 6078"> <i class="icon fal fa-phone"></i> <strong>+234 708 443 6078</strong> </a> </div>
+            <!-- <a href="tel:+234 708 443 6078"> <i class="icon fal fa-phone"></i> <strong>+234 708 443 6078</strong> </a> </div> -->
           
           <!-- Button -->
           <div class="btn-box"> <a href="page-contact.html" class="theme-btn btn-style-one"><span class="btn-title">REQUEST LEGAL ADVICE</span></a> </div>
@@ -1277,25 +1313,14 @@ Our work sits where law meets technology, protecting people, organizations and r
                 </div>
 
                 <div class="partner-content">
-
-                    <h2>Emerging Tech Global</h2>
-
                     <p>
-                        A risk management consultancy offering ISO
-                        31000-aligned enterprise and industry risk
-                        assessment, readiness diagnostics and
-                        masterclass programmes for organizations,
-                        agencies and establishments.
+                        A risk management consultancy providing enterprise
+                        and industry risk assessments, readiness diagnostics
+                        and executive masterclasses.
                     </p>
 
-                    <ul>
-                      <li><p>Enterprise and industry risk self-assessment</p></li>
-                      <li><p>Readiness reports and mitigation plans</p></li>
-                      <li><p>Executive and enterprise risk masterclasses</p ></li>
-                    </ul>
-
                     <a href="emerging-tech.html" class="partner-btn">
-                        Start Your Risk Self-Assessment
+                        Explore Emerging Tech
                     </a>
 
                 </div>
@@ -1319,24 +1344,84 @@ Our work sits where law meets technology, protecting people, organizations and r
                 </div>
 
                 <div class="partner-content">
-
-                    <h2>Harrison & Morrison</h2>
-
                     <p>
-                        NAICOM-registered insurance brokers in Nigeria,
-                        providing the indicative Cyber Insurance
-                        Premium Calculator on the TLA platform.
+                        NAICOM-registered insurance brokers providing an
+                        indicative cyber insurance premium calculator.
                     </p>
 
-                    <ul>
-                        <li> <p>Indicative cyber insurance premium calculator</p></li>
-                        <li> <p>NAICOM-registered insurance brokerage</p></li>
-                    </ul>
-
                     <a href="cyber-calculator.html" class="partner-btn">
-                        Calculate Your Indicative Premium
+                        Cyber Insurance Calculator
                     </a>
 
+                </div>
+            </div>
+
+            <!-- 360AI -->
+            <div class="partner-card">
+                <div class="partner-logo ai-partner-logo">
+                    <div class="ai-partner-wordmark">360<b>ai</b></div>
+                    <small>Learn AI tools in 14 days</small>
+                </div>
+                <div class="partner-content">
+                    <p>
+                        A 14-day learning platform for practical use of
+                        ChatGPT and Claude, with lessons, quizzes and a
+                        prompt coach.
+                    </p>
+                    <a href="ai.html" class="partner-btn">Explore 360ai</a>
+                </div>
+            </div>
+
+            <!-- CHAINALYTICS -->
+            <div class="partner-card">
+                <div class="partner-logo chainalytics-logo-bg">
+                    <svg class="chainalytics-logo" viewBox="40 30 800 200" role="img" aria-label="Chainalytics Ledger Technologies logo">
+                        <defs>
+                            <linearGradient id="partner-chain-cgc" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="230">
+                                <stop offset="0" stop-color="#5BFFE0" />
+                                <stop offset=".5" stop-color="#2D6BFF" />
+                                <stop offset="1" stop-color="#B04BFF" />
+                            </linearGradient>
+                            <linearGradient id="partner-chain-cgb" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#2E8BFF" />
+                                <stop offset="1" stop-color="#9B4DFF" />
+                            </linearGradient>
+                            <linearGradient id="partner-chain-cgw" gradientUnits="userSpaceOnUse" x1="265" y1="0" x2="830" y2="0">
+                                <stop offset="0" stop-color="#fff" />
+                                <stop offset=".55" stop-color="#6cc6ff" />
+                                <stop offset="1" stop-color="#b47dff" />
+                            </linearGradient>
+                            <symbol id="partner-chain-mark" viewBox="0 0 260 260">
+                                <g stroke-linejoin="round">
+                                    <path d="M216.6 80 L130 30 L43.4 80 L43.4 180 L130 230 L216.6 180" fill="none" stroke="url(#partner-chain-cgc)" stroke-width="26" />
+                                    <circle cx="216.6" cy="80" r="17" fill="#5BFFE0" />
+                                    <circle cx="216.6" cy="80" r="6" fill="#fff" />
+                                    <circle cx="216.6" cy="180" r="17" fill="#B04BFF" />
+                                    <circle cx="216.6" cy="180" r="6" fill="#fff" />
+                                    <path d="M130 94 L161.2 112 L161.2 148 L130 166 L98.8 148 L98.8 112 Z" fill="url(#partner-chain-cgb)" stroke="#fff" stroke-opacity=".6" stroke-width="2" />
+                                    <path d="M161 130 H206" stroke="#2D6BFF" stroke-width="6" stroke-linecap="round" />
+                                    <circle cx="224" cy="130" r="11" fill="#14B8FF" stroke="#fff" stroke-width="3" />
+                                </g>
+                            </symbol>
+                        </defs>
+                        <use href="#partner-chain-mark" width="260" height="260" />
+                        <text x="265" y="132" font-family="Montserrat,'Segoe UI',Helvetica,Arial,sans-serif" font-weight="800" font-size="62" textLength="565" lengthAdjust="spacing" fill="url(#partner-chain-cgw)">CHAINALYTICS</text>
+                        <text x="267" y="184" font-family="Montserrat,'Segoe UI',Helvetica,Arial,sans-serif" font-weight="600" font-size="23" textLength="560" lengthAdjust="spacing" fill="#c9dbff">LEDGER TECHNOLOGIES</text>
+                        <g>
+                            <rect x="267" y="206" width="12" height="12" rx="2" fill="#14B8FF" />
+                            <rect x="287" y="206" width="12" height="12" rx="2" fill="#2D6BFF" />
+                            <rect x="307" y="206" width="12" height="12" rx="2" fill="#9B4DFF" />
+                            <path d="M279 212 h8 M299 212 h8" stroke="#c9dbff" stroke-width="2" />
+                        </g>
+                    </svg>
+                </div>
+                <div class="partner-content">
+                    <p>
+                        An open cyber incident response platform with
+                        incident tracking, legal clocks, threat tools and
+                        guided playbooks.
+                    </p>
+                    <a href="chainalytics.html" class="partner-btn">Explore Chainalytics OpenIR</a>
                 </div>
             </div>
 
